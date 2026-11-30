@@ -1,1 +1,92 @@
 <!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="जगदम्बा बाड़मेरी फर्नीचर — घर और ऑफिस के लिए सुंदर, मजबूत और भरोसेमंद फर्नीचर।">
+<meta name="theme-color" content="#3b2118">
+<title>जगदम्बा बाड़मेरी फर्नीचर | Jodhpur</title>
+<style>
+:root{--brown:#3b2118;--brown2:#6a3d2b;--gold:#d6a85b;--cream:#fff8ed;--ink:#241811;--muted:#76685e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--brown);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}.brand{font-weight:800;font-size:1.15rem;display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--brown);display:grid;place-items:center;font-size:1.3rem}.navlinks{display:flex;gap:24px;align-items:center;font-size:.95rem}.navlinks a:hover{color:var(--gold)}.lang-toggle{background:var(--gold);color:var(--brown);border:0;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}.menu{display:none;background:transparent;border:1px solid #ffffff66;color:white;border-radius:8px;padding:8px 12px}
+.hero{background:linear-gradient(110deg,#2c1912ed,#3b2118b8),url('./IMG-20261127-WA0043.jpg') center/cover;color:white;padding:90px 0 100px}.hero-inner{max-width:680px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:1px}.hero h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.12;margin:14px 0}.hero p{font-size:1.12rem;line-height:1.8;color:#f5e9dd;max-width:600px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 23px;font-weight:750;cursor:pointer;background:var(--gold);color:var(--brown);margin:8px 8px 0 0}.btn.outline{background:transparent;border:1px solid #ffffff99;color:white}.section{padding:68px 0}.section.soft{background:var(--cream)}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:8px 0}.section-head p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:24px;border:1px solid #eee1d4;border-radius:16px;text-align:center;background:white}.feature .ico{font-size:2rem}.feature h3{margin:10px 0 6px}.feature p{color:var(--muted);margin:0;line-height:1.65}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 26px}.filter{border:1px solid #e4d5c7;background:white;border-radius:999px;padding:9px 17px;cursor:pointer;color:var(--brown);font-weight:650}.filter.active,.filter:hover{background:var(--brown);color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{border:1px solid #eee4db;border-radius:16px;overflow:hidden;background:white;box-shadow:0 6px 22px #44200b08}.product img{width:100%;height:230px;max-width:100%;object-fit:contain;display:block;background:#f3e8dc;cursor:zoom-in}.product-body{padding:18px}.tag{font-size:.78rem;color:var(--brown2);background:#f6eadb;border-radius:6px;padding:4px 9px;display:inline-block}.product h3{margin:10px 0 6px}.product p{color:var(--muted);line-height:1.55;margin:0 0 14px}.product .btn{margin:0;width:100%;padding:11px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.about img{width:100%;height:360px;object-fit:cover;border-radius:20px}.about h2{font-size:2.2rem;margin:8px 0}.about p{line-height:1.8;color:var(--muted)}.contactbox{background:var(--brown);color:white;border-radius:22px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contactbox h2{margin:0 0 8px}.contactbox p{color:#ead9cb;margin:0}
+footer{background:#24140e;color:#e8d9cd;padding:25px 0;text-align:center;font-size:.9rem}.footer-shop{margin-bottom:16px;color:#e8d9cd}.made-by{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);letter-spacing:1.4px;font-size:.8rem}.made-by strong{font-size:1rem;letter-spacing:2px;color:#f1c66d}.made-label{color:#bba99a;letter-spacing:.5px}.made-line{width:35px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.made-line:last-child{transform:scaleX(-1)}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--brown);padding:18px 5%;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.hero{padding:65px 0}.features,.products{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about img{height:280px}.contactbox{display:block}}
+@media(max-width:520px){.features,.products{grid-template-columns:1fr}.product img{height:250px}.contactbox{padding:25px}}
+#photoViewer{position:fixed;inset:0;background:rgba(10,7,5,.94);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
+#photoViewer.open{display:flex}
+#photoViewer img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
+#photoViewer button{position:absolute;top:14px;right:18px;border:0;border-radius:50%;width:46px;height:46px;background:#fff;color:#2b1a12;font-size:30px;line-height:1;cursor:pointer}
+#photoViewer .viewerHint{position:absolute;bottom:12px;color:#fff;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="logo">ज</span><span>जगदम्बा बाड़मेरी फर्नीचर</span></a><button class="lang-toggle" id="langToggle" type="button">English</button><button class="menu" id="menu" aria-label="मेन्यू">☰</button><nav class="navlinks" id="navlinks"><a href="#home">होम</a><a href="#products">हमारे प्रोडक्ट</a><a href="#about">हमारे बारे में</a><a href="#contact">संपर्क करें</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-inner"><div class="eyebrow">जोधपुर • राजस्थान</div><h1>आपके घर की खूबसूरती,<br>हमारे फर्नीचर के साथ</h1><p>घर और ऑफिस के लिए शानदार डिजाइन, मजबूत कारीगरी और भरोसेमंद फर्नीचर। अपनी पसंद का फर्नीचर चुनें और हमसे संपर्क करें।</p><a class="btn" href="#products">फर्नीचर देखें</a><a class="btn outline" href="#contact">संपर्क करें</a></div></section>
+<section class="section"><div class="wrap features"><article class="feature"><div class="ico">🪵</div><h3>मजबूत कारीगरी</h3><p>टिकाऊ सामग्री और बारीकी से तैयार किया गया फर्नीचर।</p></article><article class="feature"><div class="ico">🛋️</div><h3>सुंदर डिजाइन</h3><p>आपके घर और ऑफिस के लिए आकर्षक स्टाइल।</p></article><article class="feature"><div class="ico">🤝</div><h3>भरोसेमंद सेवा</h3><p>आपकी जरूरत के अनुसार सही फर्नीचर चुनने में सहायता।</p></article></div></section>
+<section class="section soft" id="products"><div class="wrap"><div class="section-head"><div class="eyebrow">हमारा कलेक्शन</div><h2>हमारे फर्नीचर</h2><p>अपनी पसंद की श्रेणी चुनें और प्रोडक्ट देखें</p></div><div class="filters" id="filters"><button class="filter active" data-cat="all">सभी</button><button class="filter" data-cat="sofa">सोफा</button><button class="filter" data-cat="bed">बेड</button><button class="filter" data-cat="dining">डाइनिंग</button><button class="filter" data-cat="other">अन्य</button></div><div class="products" id="productsGrid"></div></div></section>
+<section class="section" id="about"><div class="wrap about"><img src="./file_000000004c308211ab5e3ce50ffa0b24.png" alt="सुंदर फर्नीचर और घर का इंटीरियर" loading="lazy"><div><div class="eyebrow">हमारे बारे में</div><h2>जगदम्बा बाड़मेरी फर्नीचर</h2><p>हमारा उद्देश्य आपके घर और ऑफिस के लिए ऐसा फर्नीचर उपलब्ध कराना है जो सुंदर भी हो और उपयोग में आरामदायक भी। हमारे कलेक्शन में अपनी जरूरत और पसंद के अनुसार फर्नीचर चुनें।</p><p>फोटो और प्रोडक्ट की जानकारी समय-समय पर अपडेट की जा सकती है।</p><a class="btn" href="#contact">हमसे बात करें</a></div></div></section>
+<section class="section soft" id="contact"><div class="wrap"><div class="contactbox"><div><h2>अपने पसंदीदा फर्नीचर के लिए संपर्क करें</h2><p>प्रोडक्ट की कीमत, उपलब्धता और ऑर्डर के लिए कॉल या WhatsApp करें।</p><p style="margin-top:14px;color:#fff"><strong>संपर्क करें:</strong> <a href="tel:9829231227">बाबूलाल जी — 9829231227</a><br><a href="https://api.whatsapp.com/send?phone=917412879253" target="_blank" rel="noopener">भगराज जी — 7412879253</a></p></div><div><a class="btn" href="tel:+919829231227">📞 कॉल करें</a><a class="btn" href="https://api.whatsapp.com/send?phone=917412879253&text=Namaste%2C%20mujhe%20furniture%20ki%20jankari%20chahiye" target="_blank" rel="noopener">WhatsApp करें</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-shop">© <span id="year"></span> जगदम्बा बाड़मेरी फर्नीचर • जोधपुर, राजस्थान</div><div class="made-by"><span class="made-line"></span><span class="made-label">Made with care by</span><strong>BHAGRAJ</strong><span class="made-line"></span></div></div></footer>
+<div id="photoViewer" aria-label="फोटो फुल स्क्रीन" role="dialog" aria-modal="true"><button type="button" id="closeViewer" aria-label="फोटो बंद करें">×</button><img id="viewerImage" alt=""><div class="viewerHint">बंद करने के लिए बाहर टैप करें या × दबाएँ</div></div>
+<script>
+// अपने प्रोडक्ट की फोटो, नाम, विवरण और श्रेणी इस सूची में बदलें।
+const furniture = [
+ {name:"नक्काशीदार लकड़ी का सोफा सेट",category:"sofa",label:"सोफा सेट",description:"एक बड़ा सोफा और दो कुर्सियों वाला सुंदर नक्काशीदार लकड़ी का सेट।",image:"./file_00000000924c821198e2faa162457250.png"},
+ {name:"नक्काशीदार लकड़ी का सोफा (IMG-20261127-WA0051)",category:"sofa",label:"सोफा",description:"वर्कशॉप में तैयार किया गया नक्काशीदार लकड़ी का सोफा।",image:"./IMG-20261127-WA0051.jpg"},
+
+ {name:"बड़ा नक्काशीदार लकड़ी का झूला",category:"other",label:"झूला",description:"भव्य नक्काशीदार लकड़ी का बड़ा झूला।",image:"./IMG-20261127-WA0011.jpg"},
+
+ {name:"नक्काशीदार लकड़ी का मंदिर",category:"other",label:"मंदिर",description:"गहरे रंग की लकड़ी का सुंदर नक्काशीदार पूजा घर।",image:"./IMG-20261126-WA0020.jpg"},
+
+ {name:"लकड़ी की डाइनिंग टेबल सेट",category:"dining",label:"डाइनिंग",description:"चमकदार पॉलिश और मजबूत लकड़ी का डाइनिंग टेबल सेट।",image:"./IMG-20261126-WA0011.jpg"},
+
+ {name:"Dressing Table",category:"other",label:"Dressing Table",description:"सुंदर लकड़ी की ड्रेसिंग टेबल। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./file_00000000e4c48211b4975bde45f7ca36.png"},
+
+ {name:"6×6 नक्काशीदार लकड़ी का बेड",category:"bed",label:"बेड",description:"6×6 फीट का सुंदर नक्काशीदार लकड़ी का बेड।",image:"./IMG-20261127-WA0040(1).jpg"},
+
+ {name:"नक्काशीदार लकड़ी की रॉकिंग चेयर",category:"other",label:"रॉकिंग चेयर",description:"पहियों जैसे नक्काशीदार गोल आधार वाली सुंदर लकड़ी की झूलने वाली कुर्सी।",image:"./IMG-20261127-WA0055.jpg"},
+ {name:"नकाशीदार मंदिर",category:"other",label:"नकाशीदार मंदिर",description:"सुंदर नक्काशीदार लकड़ी का मंदिर। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./IMG-20261128-WA0003.jpg"},
+ {name:"नक्काशीदार लकड़ी का पलंग",category:"bed",label:"नक्काशीदार पलंग",description:"सुंदर बारीक नक्काशी वाला लकड़ी का पलंग। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./file_000000005f6c82119b416ffc949f16bf.png"},
+
+
+];
+const grid=document.getElementById("productsGrid");
+const photoViewer=document.getElementById("photoViewer");
+const viewerImage=document.getElementById("viewerImage");
+function closePhotoViewer(){photoViewer.classList.remove("open");viewerImage.src="";document.body.style.overflow="";}
+grid.addEventListener("click",e=>{const im=e.target.closest(".product img");if(!im)return;viewerImage.src=im.currentSrc||im.src;viewerImage.alt=im.alt||"फर्नीचर की फोटो";photoViewer.classList.add("open");document.body.style.overflow="hidden";});
+document.getElementById("closeViewer").addEventListener("click",closePhotoViewer);
+photoViewer.addEventListener("click",e=>{if(e.target===photoViewer)closePhotoViewer();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePhotoViewer();});
+function render(category="all"){grid.innerHTML="";furniture.filter(p=>category==="all"||p.category===category).forEach(p=>{const card=document.createElement("article");card.className="product";card.innerHTML='<img loading="lazy" alt="'+p.name+'" src="'+p.image+'"><div class="product-body"><span class="tag">'+p.label+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p>'+(p.price?'<h3 style="color:var(--brown2);margin:0 0 14px">'+p.price+'</h3>':'')+'<a class="btn" href="https://wa.me/917412879253?text='+encodeURIComponent("Namaste, mujhe "+p.name+" ke bare me jankari chahiye"+(p.price?" (listed price "+p.price+")":""))+'" target="_blank" rel="noopener">WhatsApp पर पूछें</a></div>';const productImg=card.querySelector("img");productImg.addEventListener("error",()=>{if(productImg.dataset.fallbackUsed)return;productImg.dataset.fallbackUsed="1";productImg.src="./IMG-20261126-WA0009.jpg";productImg.alt="जगदम्बा बाड़मेरी फर्नीचर";});grid.appendChild(card);});}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.cat);});
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+<script>
+let siteLang="hi";
+const bilingual={
+"होम":"Home","हमारे प्रोडक्ट":"Products","हमारे बारे में":"About us","संपर्क करें":"Contact","फर्नीचर देखें":"Browse furniture","हमारा कलेक्शन":"OUR COLLECTION","हमारे फर्नीचर":"Our Furniture","अपनी पसंद की श्रेणी चुनें और प्रोडक्ट देखें":"Choose a category to explore products","सभी":"All","सोफा":"Sofa","बेड":"Beds","डाइनिंग":"Dining","अन्य":"Others","जोधपुर • राजस्थान":"Jodhpur • Rajasthan","आपके घर की खूबसूरती,":"The beauty of your home,","हमारे फर्नीचर के साथ":"with our furniture","घर और ऑफिस के लिए शानदार डिजाइन, मजबूत कारीगरी और भरोसेमंद फर्नीचर। अपनी पसंद का फर्नीचर चुनें और हमसे संपर्क करें।":"Beautiful designs, solid craftsmanship and dependable furniture for your home and office. Browse our collection and contact us.","हमारा उद्देश्य आपके घर और ऑफिस के लिए ऐसा फर्नीचर उपलब्ध कराना है जो सुंदर भी हो और उपयोग में आरामदायक भी। हमारे कलेक्शन में अपनी जरूरत और पसंद के अनुसार फर्नीचर चुनें।":"Our goal is to offer beautiful and comfortable furniture for your home and office. Choose from our collection to match your needs and taste.","फोटो और प्रोडक्ट की जानकारी समय-समय पर अपडेट की जा सकती है।":"Product photos and details may be updated from time to time.","मजबूत कारीगरी":"Solid craftsmanship","टिकाऊ सामग्री और बारीकी से तैयार किया गया फर्नीचर।":"Durable materials and carefully crafted furniture.","सुंदर डिजाइन":"Beautiful designs","आपके घर और ऑफिस के लिए आकर्षक स्टाइल।":"Attractive styles for your home and office.","भरोसेमंद सेवा":"Reliable service","आपकी जरूरत के अनुसार सही फर्नीचर चुनने में सहायता।":"Help choosing furniture to suit your needs.","हमसे बात करें":"Talk to us","अपने पसंदीदा फर्नीचर के लिए संपर्क करें":"Contact us for your favourite furniture","प्रोडक्ट की कीमत, उपलब्धता और ऑर्डर के लिए कॉल या WhatsApp करें।":"Call or WhatsApp us for prices, availability and orders.","संपर्क नंबर:":"Contact number:","WhatsApp नंबर:":"WhatsApp:","कॉल करें":"Call now","WhatsApp करें":"WhatsApp us","WhatsApp पर पूछें":"Enquire on WhatsApp","फोटो फुल स्क्रीन":"View photo full screen","बंद करने के लिए बाहर टैप करें या × दबाएँ":"Tap outside or press × to close",
+"नक्काशीदार लकड़ी का सोफा सेट":"Carved Wooden Sofa Set","सोफा सेट":"Sofa Set","एक बड़ा सोफा और दो कुर्सियों वाला सुंदर नक्काशीदार लकड़ी का सेट।":"Beautiful carved wooden set with one sofa and two chairs.","बड़ा नक्काशीदार लकड़ी का झूला":"Large Carved Wooden Swing","झूला":"Swing","भव्य नक्काशीदार लकड़ी का बड़ा झूला।":"A grand, intricately carved wooden swing.","नक्काशीदार लकड़ी का मंदिर":"Carved Wooden Temple","मंदिर":"Temple","गहरे रंग की लकड़ी का सुंदर नक्काशीदार पूजा घर।":"A beautifully carved wooden prayer cabinet.","लकड़ी की डाइनिंग टेबल सेट":"Wooden Dining Table Set","चमकदार पॉलिश और मजबूत लकड़ी का डाइनिंग टेबल सेट।":"A polished and sturdy wooden dining table set.","नक्काशीदार ड्रेसिंग टेबल":"Carved Dressing Table","ड्रेसिंग टेबल":"Dressing Table","सुंदर नक्काशी और शीशे वाली लकड़ी की ड्रेसिंग टेबल।":"A wooden dressing table with a mirror and detailed carving.","6×6 नक्काशीदार लकड़ी का बेड":"6×6 Carved Wooden Bed","6×6 फीट का सुंदर नक्काशीदार लकड़ी का बेड।":"A beautiful 6×6 ft carved wooden bed.","नक्काशीदार लकड़ी की रॉकिंग चेयर":"Carved Wooden Rocking Chair",
+"नक्काशीदार लकड़ी का पलंग":"Carved Wooden Bed","नक्काशीदार पलंग":"Carved Bed","सुंदर बारीक नक्काशी वाला लकड़ी का पलंग। कीमत और जानकारी के लिए WhatsApp पर पूछें।":"A beautifully carved wooden bed. Ask us on WhatsApp for price and details.","रॉकिंग चेयर":"Rocking Chair","पहियों जैसे नक्काशीदार गोल आधार वाली सुंदर लकड़ी की झूलने वाली कुर्सी।":"A beautiful wooden rocking chair with ornate carved circular rocker bases."
+};
+function translateSite(){
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=nodes.nextNode()){let s=n.nodeValue.trim();if(!s)continue;
+ if(siteLang==="en"&&bilingual[s])n.nodeValue=n.nodeValue.replace(s,bilingual[s]);
+ else if(siteLang==="hi"){for(const [hi,en] of Object.entries(bilingual)){if(s===en){n.nodeValue=n.nodeValue.replace(en,hi);break;}}}
+ }
+ document.getElementById("langToggle").textContent=siteLang==="hi"?"English":"हिन्दी";
+ document.documentElement.lang=siteLang==="en"?"en":"hi";
+}
+document.getElementById("langToggle").addEventListener("click",()=>{siteLang=siteLang==="hi"?"en":"hi";translateSite();});
+</script></body></html>
