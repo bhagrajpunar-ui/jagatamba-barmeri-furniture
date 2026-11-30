@@ -47,6 +47,60 @@ footer{padding:34px 0;background:#21120c}footer .footer-shop{line-height:1.8}.ma
 @media(max-width:800px){.nav{gap:10px}.hero{min-height:460px;padding:75px 0 85px}.hero:before{background:linear-gradient(90deg,#21110cf5,#321b13d9 70%,#321b1399)}.features,.products{gap:16px}.feature{padding:24px 18px}.about img{height:330px}.contactbox{display:block}}
 @media(max-width:520px){.nav{min-height:70px}.brand{max-width:55%;font-size:1rem}.logo{width:42px;height:42px;flex:0 0 42px}.lang-toggle{padding:10px 14px;font-size:.88rem}.hero{min-height:430px;padding:62px 0 72px}.hero h1{font-size:2.35rem}.hero p{font-size:1rem}.btn{padding:12px 18px}.features,.products{grid-template-columns:1fr}.feature{padding:26px 22px}.product img{height:260px}.product-body{padding:20px}.product p{min-height:0}.about img{height:280px}.contactbox{padding:25px 22px}.contactbox .btn{width:100%;margin-right:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Redesigned product browsing: visibly different mobile layout */
+:root{--brown:#2c1710;--gold:#e7b95f;--cream:#fbf4e9}
+body{background:#fcfaf6}
+header{border-bottom:1px solid #ffffff16}
+.nav{min-height:82px}
+.hero{background-image:linear-gradient(100deg,#24120df5 0%,#321b13db 60%,#321b1370),url('./IMG-20261127-WA0043.jpg');}
+.hero-inner{padding:12px 0}
+.hero .eyebrow{display:inline-block;padding:7px 13px;border:1px solid #e0b45f70;border-radius:99px;background:#ffffff0c}
+.hero h1{max-width:720px}
+.hero .btn{border-radius:14px}
+.section.soft{background:#f8f0e5}
+.section-head{text-align:left;margin-left:0;margin-right:0}
+.section-head .eyebrow{display:inline-block;color:#8b5a2c;background:#f1e2ca;padding:6px 12px;border-radius:6px}
+.section-head h2{font-size:clamp(2rem,4vw,2.7rem)}
+.filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:3px 1px 12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter{white-space:nowrap;border-radius:12px;padding:10px 19px;background:#fff;border-color:#e8d9c6}
+.filter.active{background:#2c1710;color:#f8d38a;border-color:#2c1710}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.product{border-radius:18px;border:1px solid #e8ddcf;background:#fff;box-shadow:0 9px 26px #3b21100a;display:flex;flex-direction:column}
+.product-media{background:#f1e5d6;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:245px}
+.product-media img{width:100%;height:245px;object-fit:contain;padding:10px;background:transparent}
+.product-body{display:flex;flex-direction:column;flex:1;padding:20px}
+.product h3{font-size:1.12rem;margin:12px 0 8px}
+.product p{font-size:.94rem;line-height:1.75;min-height:0;flex:1}
+.product .btn{border-radius:12px;margin-top:12px;padding:12px 14px}
+.tag{border-radius:8px;font-size:.8rem;padding:6px 10px;width:max-content;max-width:100%}
+.contactbox{background:linear-gradient(140deg,#2c1710,#59331f);border:1px solid #6d472c}
+@media(max-width:650px){
+ .nav{min-height:72px}
+ .hero{min-height:0;padding:48px 0 54px}
+ .hero h1{font-size:2.15rem;line-height:1.22}
+ .hero p{font-size:.98rem;line-height:1.75}
+ .hero .btn{width:100%;margin:8px 0 0}
+ .section{padding:48px 0}
+ .section-head{text-align:left;margin-bottom:22px}
+ .products{grid-template-columns:1fr;gap:14px}
+ .product{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch;border-radius:17px;min-height:0}
+ .product-media{min-height:0;height:100%;align-self:stretch}
+ .product-media img{height:100%;min-height:210px;max-height:300px;padding:6px;object-fit:contain}
+ .product-body{padding:15px 13px;min-width:0}
+ .product h3{font-size:1rem;line-height:1.45;margin:9px 0 6px}
+ .product p{font-size:.85rem;line-height:1.6;margin:0 0 10px}
+ .product .btn{font-size:.86rem;padding:10px 8px;min-height:42px}
+ .tag{font-size:.72rem;padding:4px 7px}
+ .about img{height:260px}
+ .contactbox{border-radius:20px}
+}
+@media(max-width:380px){
+ .product{grid-template-columns:34% minmax(0,1fr)}
+ .product-body{padding:12px 10px}
+ .product .btn{font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -90,7 +144,7 @@ grid.addEventListener("click",e=>{const im=e.target.closest(".product img");if(!
 document.getElementById("closeViewer").addEventListener("click",closePhotoViewer);
 photoViewer.addEventListener("click",e=>{if(e.target===photoViewer)closePhotoViewer();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePhotoViewer();});
-function render(category="all"){grid.innerHTML="";furniture.filter(p=>category==="all"||p.category===category).forEach(p=>{const card=document.createElement("article");card.className="product";card.innerHTML='<img loading="lazy" alt="'+p.name+'" src="'+p.image+'"><div class="product-body"><span class="tag">'+p.label+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p>'+(p.price?'<h3 style="color:var(--brown2);margin:0 0 14px">'+p.price+'</h3>':'')+'<a class="btn" href="https://wa.me/917412879253?text='+encodeURIComponent("Namaste, mujhe "+p.name+" ke bare me jankari chahiye"+(p.price?" (listed price "+p.price+")":""))+'" target="_blank" rel="noopener">WhatsApp पर पूछें</a></div>';const productImg=card.querySelector("img");productImg.addEventListener("error",()=>{if(productImg.dataset.fallbackUsed)return;productImg.dataset.fallbackUsed="1";productImg.src="./IMG-20261126-WA0009.jpg";productImg.alt="जगदम्बा बाड़मेरी फर्नीचर";});grid.appendChild(card);});}
+function render(category="all"){grid.innerHTML="";furniture.filter(p=>category==="all"||p.category===category).forEach(p=>{const card=document.createElement("article");card.className="product";card.innerHTML='<div class="product-media"><img loading="lazy" alt="'+p.name+'" src="'+p.image+'"></div><div class="product-body"><span class="tag">'+p.label+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p>'+(p.price?'<h3 style="color:var(--brown2);margin:0 0 14px">'+p.price+'</h3>':'')+'<a class="btn" href="https://wa.me/917412879253?text='+encodeURIComponent("Namaste, mujhe "+p.name+" ke bare me jankari chahiye"+(p.price?" (listed price "+p.price+")":""))+'" target="_blank" rel="noopener">WhatsApp पर पूछें</a></div>';const productImg=card.querySelector("img");productImg.addEventListener("error",()=>{if(productImg.dataset.fallbackUsed)return;productImg.dataset.fallbackUsed="1";productImg.src="./IMG-20261126-WA0009.jpg";productImg.alt="जगदम्बा बाड़मेरी फर्नीचर";});grid.appendChild(card);});}
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.cat);});
 document.getElementById("menu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
 document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
