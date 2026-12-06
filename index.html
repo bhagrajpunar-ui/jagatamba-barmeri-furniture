@@ -298,6 +298,7 @@ const furniture = [
 
 
 ];
+window.staticFurniture = furniture;
 const grid=document.getElementById('productsGrid');
 function render(cat='all'){grid.innerHTML='';furniture.filter(p=>cat==='all'||p.category===cat).forEach(p=>{const card=document.createElement('article');card.className='product';card.innerHTML='<div class="product-media"><img loading="lazy" alt="'+p.name+'" src="'+p.image+'"></div><div class="product-body"><span class="tag">'+p.label+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/917412879253?text='+encodeURIComponent('Namaste, mujhe '+p.name+' ke bare me jankari chahiye')+'">कीमत और जानकारी ↗</a></div>';const im=card.querySelector('img');im.addEventListener('error',()=>{if(im.dataset.fallback)return;im.dataset.fallback='1';im.src='./IMG-20261126-WA0009.jpg';});grid.appendChild(card);});}
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.cat);});
@@ -329,14 +330,14 @@ let liveProducts = [];
 let activeCategory = "all";
 function renderLiveProducts() {
   const grid = document.getElementById("productsGrid");
-  if (!grid || !liveProducts.length) return;
+  if (!grid) return;
   const items = liveProducts.filter(p => activeCategory === "all" || p.category === activeCategory);
   grid.innerHTML = "";
   items.forEach(p => {
     const card = document.createElement("article");
     card.className = "product";
     const media = document.createElement("div"); media.className = "product-media";
-    const img = document.createElement("img"); img.loading = "lazy"; img.alt = p.name || "Furniture"; img.src = p.image || "";
+    const img = document.createElement("img"); img.loading = "lazy"; img.alt = p.name || "Furniture"; img.src = p.image || (Array.isArray(p.images) ? p.images[0] : "") || "";
     media.appendChild(img);
     const body = document.createElement("div"); body.className = "product-body";
     const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = p.label || p.category || "Furniture";
@@ -357,7 +358,16 @@ async function loadGithubCatalogue() {
     const catalogue = await response.json();
     if (Array.isArray(catalogue)) {
       githubCatalogLoaded = true;
-      liveProducts = catalogue;
+      // Preserve the built-in catalogue; append admin-managed GitHub products.
+      const builtIn = Array.isArray(window.staticFurniture) ? window.staticFurniture : [];
+      const combined = [...builtIn, ...catalogue];
+      const seen = new Set();
+      liveProducts = combined.filter(p => {
+        const key = p.id || p.image || p.name;
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
       renderLiveProducts();
     }
   } catch (err) {
