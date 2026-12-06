@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796577722925",
+    "name": "बेड",
+    "category": "bed",
+    "label": "शीशम की लकड़ी का बेड",
+    "description": "साईज  6×6",
+    "image": "./products/9433e07f-d3fb-4374-963a-4e3c0b1871cf.webp",
+    "images": [
+      "./products/9433e07f-d3fb-4374-963a-4e3c0b1871cf.webp"
+    ],
+    "updatedAt": "2026-12-06T17:22:02.926Z",
+    "createdAt": "2026-12-06T17:22:02.930Z"
+  },
+  {
     "id": "product-1796556250924",
     "name": "बेड",
     "category": "bed",
