@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "product-1796553010239",
+    "name": "सोफा",
+    "category": "sofa",
+    "label": "सोफ़ा सेट",
+    "description": "",
+    "image": "./products/fbc2f1f2-ad47-445a-8899-ef923e5d5938.webp",
+    "updatedAt": "2026-12-06T10:30:10.240Z",
+    "createdAt": "2026-12-06T10:30:10.240Z"
+  }
+]
