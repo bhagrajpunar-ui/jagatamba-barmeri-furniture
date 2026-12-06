@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796578399386",
+    "name": "Book Renk",
+    "category": "other",
+    "label": "Book Renk",
+    "description": "",
+    "image": "./products/cd4efae9-bb2b-4bbf-8521-9afe813d2f14.webp",
+    "images": [
+      "./products/cd4efae9-bb2b-4bbf-8521-9afe813d2f14.webp"
+    ],
+    "updatedAt": "2026-12-06T17:33:19.386Z",
+    "createdAt": "2026-12-06T17:33:19.386Z"
+  },
+  {
     "id": "product-1796578045291",
     "name": "Drink baar",
     "category": "other",
