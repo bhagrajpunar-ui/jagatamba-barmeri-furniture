@@ -348,10 +348,33 @@ function renderLiveProducts() {
     body.append(tag,title,desc,link); card.append(media,body); grid.appendChild(card);
   });
 }
+// GitHub-based admin catalogue is the primary source (no Firebase Storage/Billing needed).
+let githubCatalogLoaded = false;
+async function loadGithubCatalogue() {
+  try {
+    const response = await fetch("./data/products.json?updated=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Catalogue request failed: " + response.status);
+    const catalogue = await response.json();
+    if (Array.isArray(catalogue)) {
+      githubCatalogLoaded = true;
+      liveProducts = catalogue;
+      renderLiveProducts();
+    }
+  } catch (err) {
+    console.warn("GitHub catalogue unavailable; trying Firestore fallback.", err);
+  }
+}
+loadGithubCatalogue();
+
+// Keep Firestore as an optional fallback only; do not overwrite GitHub admin products.
 onSnapshot(query(collection(db,"products"),orderBy("createdAt","desc")), snap => {
-  liveProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
-  if (liveProducts.length) renderLiveProducts();
-}, err => console.warn("Firebase products unavailable; showing website's built-in collection.", err));
+  if (githubCatalogLoaded) return;
+  const firestoreProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
+  if (firestoreProducts.length) {
+    liveProducts = firestoreProducts;
+    renderLiveProducts();
+  }
+}, err => console.warn("Firestore fallback unavailable; showing built-in collection.", err));
 document.getElementById("filters")?.addEventListener("click", e => {
   const b = e.target.closest("[data-cat]"); if (!b) return;
   activeCategory = b.dataset.cat; setTimeout(renderLiveProducts,0);
