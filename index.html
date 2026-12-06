@@ -1,9 +1,364 @@
-<script type="module">
-const grid=document.getElementById("productsGrid");
-let liveProducts=[],activeCategory="all";
-function renderLiveProducts(){if(!grid)return;const items=liveProducts.filter(p=>activeCategory==="all"||p.category===activeCategory);grid.innerHTML="";items.forEach(p=>{const card=document.createElement("article");card.className="product";const media=document.createElement("div");media.className="product-media";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=p.name||"Furniture";img.src=p.image||"";media.appendChild(img);const body=document.createElement("div");body.className="product-body";const tag=document.createElement("span");tag.className="tag";tag.textContent=p.label||p.category||"Furniture";const title=document.createElement("h3");title.textContent=p.name||"";const desc=document.createElement("p");desc.textContent=p.description||"";const link=document.createElement("a");link.className="btn";link.target="_blank";link.rel="noopener";link.href="https://wa.me/917412879253?text="+encodeURIComponent("Namaste, mujhe "+(p.name||"furniture")+" ke bare me jankari chahiye");link.textContent="कीमत और जानकारी ↗";body.append(tag,title,desc,link);card.append(media,body);grid.appendChild(card)})}
-fetch("./data/products.json?v="+Date.now()).then(r=>{if(!r.ok)throw new Error("No product file yet");return r.json()}).then(data=>{liveProducts=Array.isArray(data)?data:[];renderLiveProducts()}).catch(()=>{if(grid)grid.innerHTML='<p style="color:#777">नया फर्नीचर कलेक्शन जल्द उपलब्ध होगा।</p>'});
-document.getElementById("filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll("#filters .filter").forEach(x=>x.classList.toggle("active",x===b));renderLiveProducts()});
-document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.jump;renderLiveProducts()}));
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203b30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="जगदम्बा बाड़मेरी फर्नीचर, जोधपुर राजस्थान। लकड़ी का प्रीमियम फर्नीचर, नक्काशीदार सोफा, बेड, डाइनिंग सेट और होम फर्निशिंग।">
+<title>जगदम्बा बाड़मेरी फर्नीचर | Jodhpur</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+:root{--pine:#203b30;--pine2:#2e5142;--clay:#b77b4b;--cream:#f5f1e8;--paper:#fffdf8;--ink:#222a24;--muted:#777b70;--line:#e6e2d8;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans','Noto Sans Devanagari',sans-serif;font-size:16px;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1200px,91%);margin:auto}
+.topline{background:var(--pine);color:#d8e0d8;font-size:12px;letter-spacing:.5px;padding:8px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px}
+header{position:sticky;top:0;z-index:30;background:#fffdf8ed;backdrop-filter:blur(16px);border-bottom:1px solid #e8e5dc}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:13px;font-weight:800;line-height:1.25;font-size:1.05rem;color:var(--pine)}.brandmark{width:45px;height:45px;border:1px solid var(--clay);display:grid;place-items:center;border-radius:50%;font-size:1.4rem;color:var(--clay);font-family:var(--serif)}.navlinks{display:flex;align-items:center;gap:28px;font-size:.9rem;font-weight:600}.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--clay)}.nav-actions{display:flex;align-items:center;gap:10px}.lang{border:1px solid var(--line);background:transparent;color:var(--pine);padding:9px 13px;border-radius:3px;font-weight:700;cursor:pointer}.nav-cta{background:var(--pine);color:white;padding:11px 17px;font-size:.88rem;font-weight:700}.menu{display:none;border:1px solid var(--line);background:none;padding:9px 12px;color:var(--pine)}
+.hero{background:var(--cream);padding:42px 0 54px}.hero-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}.hero-copy{padding:22px 0 22px 3%}.kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;color:var(--clay)}.kicker:before{content:'';width:34px;height:1px;background:var(--clay)}.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,5vw,5rem);line-height:1.06;letter-spacing:-1.6px;color:var(--pine);margin:22px 0}.hero h1 em{font-weight:400;color:var(--clay)}.hero p{max-width:470px;color:#666d63;font-size:1.04rem;line-height:1.9}.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;background:var(--pine);color:white;font-size:.9rem;font-weight:700;border:1px solid var(--pine);transition:transform .2s,background .2s}.btn:hover{background:var(--pine2);transform:translateY(-2px)}.btn.light{background:transparent;color:var(--pine);border-color:#c9cfc5}.hero-art{position:relative;min-height:450px;background:#e7ded0;overflow:hidden}.hero-art img{width:100%;height:450px;object-fit:cover;display:block}.hero-caption{position:absolute;bottom:18px;left:18px;background:#fffdf8f0;padding:13px 18px;max-width:230px;color:var(--pine);font-size:.82rem}.hero-caption strong{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:500}
+.trust{border-bottom:1px solid var(--line);background:#fffdf8}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}.trust-item{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line);font-size:.9rem;font-weight:650;color:var(--pine)}.trust-item:last-child{border:0}.trust-icon{font-size:1.25rem;color:var(--clay)}
+.section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}.section-head .kicker{margin-bottom:10px}.section-head h2{font-family:var(--serif);font-size:clamp(2rem,3.7vw,3.2rem);font-weight:500;line-height:1.16;color:var(--pine);margin:0}.section-head p{color:var(--muted);max-width:420px;margin:0}.text-link{color:var(--pine);font-weight:700;border-bottom:1px solid var(--clay);padding-bottom:4px;white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.category{position:relative;min-height:220px;background:#e8e0d4;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left}.category img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s}.category:hover img{transform:scale(1.06)}.category:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#172b22c9,transparent 65%)}.category-label{position:absolute;bottom:16px;left:18px;z-index:1;color:white}.category-label small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8}.category-label strong{font-family:var(--serif);font-weight:500;font-size:1.45rem}
+.products-section{background:#f4f1e9}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.filter{padding:10px 17px;border:1px solid #d9d7cd;background:transparent;color:var(--pine);font-size:.84rem;font-weight:700;cursor:pointer}.filter.active,.filter:hover{background:var(--pine);border-color:var(--pine);color:white}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.product{background:var(--paper);border:1px solid #e7e2d8;min-width:0}.product-media{position:relative;background:#e9e0d3;overflow:hidden}.product-media img{display:block;width:100%;height:300px;object-fit:contain;padding:12px;cursor:zoom-in;transition:transform .45s}.product:hover .product-media img{transform:scale(1.035)}.product-body{padding:21px 22px 23px}.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--clay);font-weight:800}.product h3{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.3;color:var(--pine);margin:8px 0}.product p{font-size:.9rem;color:var(--muted);line-height:1.75;margin:0 0 17px}.product .btn{width:100%;padding:12px 14px;font-size:.82rem}
+.story{background:var(--paper)}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.story-image{position:relative;background:#e7ded0}.story-image img{width:100%;height:440px;object-fit:cover;display:block}.story-stamp{position:absolute;bottom:-20px;right:-20px;background:var(--clay);color:white;padding:18px 24px;font-family:var(--serif);font-size:1.2rem}.story-copy h2{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.6rem);font-weight:500;line-height:1.12;color:var(--pine);margin:18px 0}.story-copy p{color:var(--muted);line-height:1.9}.story-points{display:flex;gap:25px;margin:25px 0;color:var(--pine);font-size:.84rem;font-weight:700}.story-points span:before{content:'✦';color:var(--clay);margin-right:8px}
+.contact{background:var(--pine);color:white;padding:70px 0}.contact-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}.contact .kicker{color:#e5bd83}.contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.15;margin:18px 0}.contact p{color:#d4ded5;line-height:1.8}.contact-details{border:1px solid #ffffff30;padding:28px}.contact-row{padding:13px 0;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;gap:15px;font-size:.92rem}.contact-row:last-child{border:0}.contact-row span{color:#c4d0c6}.contact-row a{font-weight:700;color:#f0c98d}.contact-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.contact .btn{background:#e7b96a;color:var(--pine);border-color:#e7b96a}.contact .btn.light{background:transparent;color:white;border-color:#ffffff55}
+footer{background:#172b22;color:#b8c4ba;padding:27px 0;font-size:.83rem}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand{color:white;font-weight:700}.signature{color:#e7b96a;letter-spacing:2px;font-weight:800}
+#photoViewer{position:fixed;inset:0;z-index:100;background:#0c1510f2;display:none;align-items:center;justify-content:center;padding:24px}#photoViewer.open{display:flex}#viewerImage{max-width:95vw;max-height:88vh;object-fit:contain}#closeViewer{position:absolute;right:18px;top:14px;background:white;color:var(--pine);border:0;width:44px;height:44px;border-radius:50%;font-size:28px;cursor:pointer}
+@media(max-width:900px){.navlinks{gap:15px}.hero-layout{gap:25px}.hero-art,.hero-art img{height:390px;min-height:390px}.category-grid{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.story-grid{gap:35px}.product-media img{height:260px}}
+@media(max-width:650px){.topline .wrap{justify-content:center}.topline .wrap span:last-child{display:none}.nav{height:72px;gap:10px}.brand{font-size:.88rem;max-width:58%}.brandmark{width:39px;height:39px;flex:0 0 39px}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:20px 5%;background:#fffdf8;box-shadow:0 12px 20px #0001;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-actions{gap:7px}.lang{padding:8px 9px;font-size:.78rem}.nav-cta{display:none}.menu{display:block}.hero{padding:24px 0 30px}.hero-layout{grid-template-columns:1fr;gap:22px}.hero-copy{padding:14px 0 0}.hero h1{font-size:2.65rem;letter-spacing:-.7px;margin:16px 0}.hero p{font-size:.96rem}.hero-buttons{margin-top:20px}.hero-buttons .btn{flex:1;padding:12px 13px}.hero-art,.hero-art img{height:270px;min-height:270px}.hero-caption{bottom:12px;left:12px;padding:10px 13px}.trust-row{padding:16px 0}.trust-item{font-size:.72rem;gap:6px;flex-direction:column;text-align:center;padding:0 5px}.trust-icon{font-size:1.1rem}.section{padding:55px 0}.section-head{display:block;margin-bottom:24px}.section-head h2{font-size:2.3rem}.section-head p{font-size:.9rem;margin-top:10px}.section-head .text-link{display:inline-block;margin-top:15px}.category-grid{gap:10px}.category,.category img{min-height:160px;height:160px}.category-label{left:12px;bottom:12px}.category-label strong{font-size:1.15rem}.products{grid-template-columns:1fr;gap:15px}.product{display:grid;grid-template-columns:37% minmax(0,1fr)}.product-media{height:100%;min-height:215px;display:flex;align-items:center}.product-media img{height:100%;min-height:215px;max-height:300px;padding:6px;object-fit:contain}.product-body{padding:15px 13px;display:flex;flex-direction:column}.product h3{font-size:1.12rem;margin:7px 0}.product p{font-size:.82rem;line-height:1.6;margin-bottom:12px}.product .btn{font-size:.78rem;padding:10px 7px;margin-top:auto}.story-grid{grid-template-columns:1fr;gap:32px}.story-image img{height:290px}.story-stamp{right:10px;bottom:-12px;padding:12px 16px;font-size:1rem}.story-copy h2{font-size:2.45rem}.story-points{gap:12px;font-size:.78rem;flex-wrap:wrap}.contact{padding:55px 0}.contact-layout{grid-template-columns:1fr;gap:25px}.contact h2{font-size:2.5rem}.contact-details{padding:20px}.contact-row{font-size:.82rem}.contact-buttons .btn{flex:1}.footer-row{flex-direction:column;text-align:center;gap:8px}}
+@media(max-width:380px){.brand{font-size:.78rem}.hero h1{font-size:2.3rem}.product{grid-template-columns:34% minmax(0,1fr)}.product-body{padding:12px 10px}.product .btn{font-size:.73rem}}
+
+/* Final luxury contact/footer polish */
+:root{--pine:#1c352b;--pine2:#29483a;--clay:#b48655;--cream:#f4efe5;--paper:#fffdf8}
+.contact{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 0%,#e8dcc7 0%,transparent 34%),linear-gradient(180deg,#f6f1e7,#eee7da);color:var(--pine);padding:clamp(62px,8vw,110px) 0}
+.contact:before{content:"";position:absolute;left:-100px;top:40px;width:280px;height:280px;border:1px solid #b4865530;border-radius:50%;box-shadow:0 0 0 28px #b4865508,0 0 0 56px #b4865506;pointer-events:none}
+.contact .wrap{position:relative;z-index:1;max-width:1080px}
+.contact-layout{grid-template-columns:.92fr 1.08fr;gap:clamp(30px,6vw,82px);align-items:center}
+.contact .kicker{color:#a47745;letter-spacing:2.2px}
+.contact h2{font-family:var(--serif);font-size:clamp(2.35rem,4.5vw,4.2rem);line-height:1.12;letter-spacing:-.8px;color:#1c352b;margin:22px 0}
+.contact p{color:#72756a;font-size:1.02rem;line-height:1.9;max-width:420px}
+.contact-details{background:#fffdf9;border:1px solid #e5d9c8;padding:clamp(24px,4vw,42px);box-shadow:0 24px 65px #37251412;position:relative}
+.contact-details:before{content:"CONTACT & ENQUIRIES";display:block;color:#a47745;font-size:10px;font-weight:800;letter-spacing:2.5px;padding-bottom:20px;margin-bottom:5px;border-bottom:1px solid #eae2d6}
+.contact-row{padding:18px 0;border-bottom:1px solid #eee7dc;color:#34473b;font-size:.95rem}
+.contact-row span{color:#858478;font-size:.88rem}
+.contact-row a{color:#1c352b;font-weight:750;letter-spacing:.4px}
+.contact-row a:hover{color:#a47745}
+.contact-buttons{gap:12px;margin-top:24px}
+.contact .btn{min-height:54px;flex:1;background:#1c352b;color:#fffdf8;border-color:#1c352b;padding:14px 18px}
+.contact .btn:hover{background:#29483a}
+.contact .btn.light{background:transparent;color:#1c352b;border:1px solid #cfc5b5}
+.contact .btn.light:hover{background:#f4efe5}
+footer{background:#172a22;color:#aebdb1;padding:35px 0 38px;border-top:1px solid #ffffff10}
+.footer-row{align-items:center}
+.footer-brand{font-size:.98rem;letter-spacing:.1px;color:#f5f0e5}
+.signature{color:#d9b77e;letter-spacing:3px}
+footer .wrap>div:first-child{line-height:1.9}
+@media(max-width:650px){
+ .contact{padding:58px 0 62px}
+ .contact-layout{grid-template-columns:1fr;gap:25px}
+ .contact h2{font-size:2.55rem;max-width:560px;margin:16px 0}
+ .contact p{font-size:.95rem;margin-bottom:0}
+ .contact-details{padding:23px 20px;box-shadow:0 15px 35px #37251410}
+ .contact-details:before{padding-bottom:15px}
+ .contact-row{padding:16px 0;font-size:.88rem}
+ .contact-row span{font-size:.82rem}
+ .contact-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+ .contact .btn{padding:13px 9px;font-size:.84rem;min-height:50px}
+ footer{padding:30px 0 34px}
+ .footer-row{gap:12px}
+}
+@media(max-width:360px){.contact h2{font-size:2.25rem}.contact-buttons{grid-template-columns:1fr}.contact .btn{width:100%}}
+
+.location-section{background:#f4efe5;padding:78px 0}.location-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:stretch}.location-copy{background:#1c352b;color:#fffdf8;padding:clamp(25px,4vw,42px);display:flex;flex-direction:column;justify-content:center}.location-copy .kicker{color:#e2bd88}.location-copy h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,3.7vw,3.3rem);line-height:1.13;margin:18px 0;color:#fffdf8}.location-copy p{color:#d4ded5;line-height:1.85}.location-map{min-height:390px;background:#e5e0d5;border:1px solid #d8cbb7}.location-map iframe{display:block;width:100%;height:100%;min-height:390px;border:0}.location-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.location-actions .btn{background:#e7b96a;color:#1c352b;border-color:#e7b96a}.location-actions .btn.light{background:transparent;color:#fffdf8;border-color:#ffffff55}@media(max-width:650px){.location-section{padding:54px 0}.location-layout{grid-template-columns:1fr;gap:16px}.location-map,.location-map iframe{min-height:310px;height:310px}.location-copy h2{font-size:2.4rem}}
+
+/* PREMIUM EDITION — refined typography, editorial spacing and luxury furniture finish */
+:root{--pine:#18372b;--pine2:#294b3a;--clay:#b58a57;--cream:#f5f0e6;--paper:#fffdf8;--ink:#202a23;--line:#e4dccf}
+body{background:#fffdf8;color:#202a23;letter-spacing:.05px}
+.topline{background:#152a21;color:#e6d9c5;padding:9px 0;font-size:11px;letter-spacing:1px}
+header{background:rgba(255,253,248,.94);box-shadow:0 5px 25px rgba(25,39,30,.035)}
+.nav{height:86px}.brand{letter-spacing:.15px}.brandmark{border-radius:2px;background:#f3eadb;border-color:#b58a57;color:#18372b;font-family:var(--serif)}
+.nav-cta{background:#18372b;letter-spacing:.2px}.nav-cta:hover{background:#294b3a}
+.hero{padding:clamp(42px,6vw,84px) 0;background:linear-gradient(125deg,#f5f0e6 0%,#f1e9db 100%)}
+.hero-layout{gap:clamp(30px,5vw,75px)}.hero-copy{padding-left:0}.kicker{letter-spacing:2.5px;font-size:10px}.hero h1{font-size:clamp(3.1rem,6vw,5.8rem);line-height:1.02;letter-spacing:-2px;margin:25px 0}.hero h1 em{color:#a87945}.hero p{font-size:1rem;max-width:440px;color:#6c7167;line-height:1.95}.hero-art{background:#e3d8c6;box-shadow:20px 20px 0 #d8c8ae;min-height:460px}.hero-art img{height:460px;filter:saturate(.92)}.hero-caption{left:auto;right:18px;bottom:18px;box-shadow:0 10px 35px #24190e16;border-left:2px solid #b58a57}
+.btn{border-radius:2px;letter-spacing:.25px;padding:15px 23px}.btn.light{border-color:#c9bda9}.btn:hover{box-shadow:0 8px 22px #1c352b18}
+.trust{background:#fffdf8}.trust-row{padding:28px 0}.trust-item{letter-spacing:.2px;font-size:.86rem}.trust-icon{color:#b58a57}
+.section{padding:clamp(68px,8vw,112px) 0}.section-head{margin-bottom:42px}.section-head h2{letter-spacing:-.6px;font-size:clamp(2.25rem,4.3vw,3.6rem)}.section-head p{font-size:.94rem;line-height:1.8}.text-link{border-color:#b58a57}
+.category-grid{gap:18px}.category,.category img{min-height:260px;height:260px}.category{background:#e6d9c7}.category:after{background:linear-gradient(0deg,rgba(17,38,28,.82),rgba(17,38,28,.03) 72%)}.category-label{left:22px;bottom:20px}.category-label strong{font-size:1.55rem}.category-label small{letter-spacing:1.7px}
+.products-section{background:#f4efe5}.filters{gap:10px}.filter{border-radius:2px;padding:11px 19px;border-color:#d9cfbf;letter-spacing:.2px}.products{gap:22px}.product{border:1px solid #e5ddcf;box-shadow:0 8px 28px rgba(37,32,22,.025);transition:transform .25s,box-shadow .25s}.product:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(37,32,22,.09)}.product-media{background:linear-gradient(145deg,#eee6d9,#e4d8c7)}.product-media img{height:320px;padding:17px}.product-body{padding:24px}.product h3{font-size:1.45rem;letter-spacing:-.2px}.product p{font-size:.88rem}.product .btn{background:#18372b}
+.story-grid{gap:clamp(38px,7vw,95px)}.story-image{box-shadow:-16px 16px 0 #eee5d7}.story-image img{height:490px}.story-stamp{background:#b58a57;box-shadow:0 10px 25px #2d1b0d22}.story-copy h2{letter-spacing:-.8px}.story-copy p{font-size:.98rem}.story-points span:before{color:#b58a57}
+.location-section{background:#f4efe5;padding:clamp(58px,7vw,94px) 0}.location-layout{gap:24px}.location-copy{background:#18372b;padding:clamp(30px,5vw,56px);position:relative;overflow:hidden}.location-copy:after{content:'✧';position:absolute;right:-18px;bottom:-65px;font-size:190px;line-height:1;color:#ffffff08;font-family:var(--serif)}.location-copy h2{font-size:clamp(2.4rem,4vw,3.7rem)}.location-map{border:1px solid #d8cbb7;box-shadow:0 18px 45px #2a201414}.location-map iframe{filter:saturate(.78)}
+.contact{background:linear-gradient(135deg,#f6f0e5,#ede3d3)}.contact-details{border-color:#e4d6c3;box-shadow:0 22px 60px #37251414}.contact .btn{background:#18372b;border-color:#18372b}.contact .btn.light{color:#18372b;border-color:#cfc2af}
+footer{background:#14271f;padding:36px 0}footer .signature{color:#d9b77e}
+/* Floating quick contact */
+.quick-contact{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:10px;background:#1b7048;color:#fff;padding:13px 18px;border-radius:40px;box-shadow:0 12px 32px #10281d40;font-size:13px;font-weight:800;letter-spacing:.2px;transition:transform .2s,box-shadow .2s}.quick-contact:hover{transform:translateY(-3px);box-shadow:0 16px 36px #10281d50}.quick-contact span{font-size:18px}
+@media(max-width:900px){.hero-art,.hero-art img{height:400px;min-height:400px}.category,.category img{height:230px;min-height:230px}.product-media img{height:280px}.story-image img{height:420px}}
+@media(max-width:650px){.nav{height:72px}.hero{padding:28px 0 35px}.hero h1{font-size:2.85rem;letter-spacing:-1px;margin:18px 0}.hero-art,.hero-art img{height:285px;min-height:285px}.hero-art{box-shadow:10px 10px 0 #d8c8ae}.hero-caption{right:12px;bottom:12px}.trust-row{padding:18px 0}.trust-item{font-size:.7rem}.section{padding:58px 0}.section-head{margin-bottom:27px}.category-grid{gap:11px}.category,.category img{height:175px;min-height:175px}.category-label{left:13px;bottom:13px}.category-label strong{font-size:1.2rem}.products{gap:15px}.product-media img{height:100%;min-height:215px;padding:7px}.product-body{padding:14px 12px}.product h3{font-size:1.15rem}.story-image{box-shadow:-9px 9px 0 #eee5d7}.story-image img{height:300px}.location-layout{gap:14px}.location-map,.location-map iframe{height:300px;min-height:300px}.quick-contact{right:14px;bottom:14px;padding:12px 16px}.quick-contact span{font-size:17px}}
+@media(max-width:380px){.hero h1{font-size:2.45rem}.quick-contact{font-size:12px}}
+
+
+/* ===== JAGATAMBA BARME RI — PREMIUM REDESIGN ===== */
+:root{
+ --pine:#17372b;--pine2:#244b39;--clay:#b58a55;--cream:#f5f0e6;
+ --paper:#fffdf8;--ink:#202820;--muted:#74766d;--line:#e7dfd2;
+ --serif:"Playfair Display",Georgia,serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--paper);color:var(--ink);font-size:15px}
+.topline{background:#13291f;color:#e9dfce;padding:8px 0;font-size:11px;letter-spacing:1.1px}
+header{background:rgba(255,253,248,.96);border-bottom:1px solid #e9e1d5;box-shadow:0 8px 30px #18291d0a}
+.nav{height:78px}
+.brand{font-size:1rem;letter-spacing:.1px;color:var(--pine)}
+.brandmark{border-radius:50%;background:#f2eadc;border:1px solid #c5a477;color:var(--pine);width:44px;height:44px}
+.navlinks{gap:clamp(14px,2.1vw,28px);font-size:.86rem}
+.navlinks a{position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--clay);transition:right .2s}
+.navlinks a:hover:after{right:0}
+.nav-cta,.btn{border-radius:5px}
+.nav-cta{padding:12px 18px;box-shadow:0 6px 16px #17372b18}
+.hero{padding:clamp(38px,6vw,82px) 0;background:linear-gradient(115deg,#f4efe5,#eee5d6)}
+.hero-layout{grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,84px)}
+.hero-copy{padding:20px 0}
+.hero h1{font-family:var(--serif);font-size:clamp(3.2rem,6.2vw,5.8rem);line-height:1.04;letter-spacing:-1.8px;color:#17372b;margin:22px 0}
+.hero h1 em{color:#a97b48}
+.hero p{font-size:1rem;line-height:1.95;color:#6e7067}
+.hero-art{min-height:470px;border-radius:4px;box-shadow:18px 18px 0 #d9cbb5}
+.hero-art img{height:470px;object-fit:cover}
+.hero-caption{right:18px;left:auto;bottom:18px;border-left:3px solid var(--clay);box-shadow:0 12px 35px #21180d18}
+.btn{padding:14px 22px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #17372b20}
+.btn.light{background:#fffaf1}
+.trust{background:#fffdf8}
+.trust-row{padding:24px 0}
+.trust-item{font-size:.86rem;letter-spacing:.2px}
+.trust-icon{color:var(--clay)}
+.section{padding:clamp(62px,7vw,100px) 0}
+.section-head{margin-bottom:34px}
+.section-head h2,.story-copy h2,.contact h2,.location-copy h2{font-family:var(--serif);letter-spacing:-.7px}
+.section-head h2{font-size:clamp(2.25rem,4.2vw,3.5rem)}
+.section-head p{line-height:1.85}
+.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.category,.category img{height:250px;min-height:250px}
+.category{border-radius:5px;box-shadow:0 8px 22px #241a0c0c}
+.category:after{background:linear-gradient(0deg,#10271fd9 0%,#10271f00 72%)}
+.category-label{left:20px;bottom:18px}
+.category-label strong{font-size:1.5rem}
+.products-section{background:#f4efe5}
+.filters{gap:9px}
+.filter{border-radius:30px;padding:10px 19px;background:#fffaf2;border-color:#ded3c2}
+.filter.active,.filter:hover{background:var(--pine);border-color:var(--pine)}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{border:1px solid #e6ddcf;border-radius:7px;overflow:hidden;background:#fffdf8;box-shadow:0 8px 25px #291c0d08;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 18px 38px #291c0d14}
+.product-media{background:linear-gradient(145deg,#f1eadd,#e7dccb)}
+.product-media img{height:285px;object-fit:contain;padding:18px}
+.product-body{padding:21px}
+.tag{letter-spacing:1.4px}
+.product h3{font-size:1.34rem;line-height:1.35}
+.product p{min-height:3.2em;line-height:1.75}
+.product .btn{border-radius:4px}
+.story{background:#fffdf8}
+.story-grid{gap:clamp(35px,6vw,80px)}
+.story-image{border-radius:4px;box-shadow:-14px 14px 0 #eee5d8}
+.story-image img{height:460px}
+.story-stamp{border-radius:3px;background:var(--clay)}
+.story-copy h2{font-size:clamp(2.35rem,4.4vw,3.7rem)}
+.location-section{background:#f4efe5}
+.location-layout{gap:20px}
+.location-copy{border-radius:5px;background:var(--pine)}
+.location-map{border-radius:5px;overflow:hidden}
+.location-map iframe{filter:saturate(.78)}
+#promo-video{background:#f4efe5!important;padding:clamp(55px,7vw,90px) 16px!important}
+#promo-video h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem)!important;color:var(--pine)!important}
+#promo-video p{color:var(--muted)!important}
+#promo-video .video-card{border:1px solid var(--line)!important;border-radius:7px!important;padding:12px!important;box-shadow:0 10px 28px #291c0d0b!important}
+#promo-video .video-card h3{color:var(--pine)!important}
+#promo-video video{border-radius:4px!important}
+.contact{background:linear-gradient(135deg,#f4eee2,#ece2d2)}
+.contact-details{border-radius:6px;background:#fffdf8}
+.contact .btn{border-radius:4px}
+footer{background:#13291f}
+.quick-contact{border-radius:30px;box-shadow:0 10px 28px #12281f35}
+:focus-visible{outline:3px solid #c69a62;outline-offset:3px}
+@media(max-width:900px){
+ .hero-layout{grid-template-columns:1fr 1fr;gap:24px}
+ .hero-art,.hero-art img{height:390px;min-height:390px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .nav{height:70px}
+ .brand{font-size:.86rem}
+ .hero{padding:27px 0 34px}
+ .hero-layout{grid-template-columns:1fr;gap:23px}
+ .hero-copy{padding:8px 0 0}
+ .hero h1{font-size:clamp(2.7rem,12vw,3.5rem);margin:15px 0}
+ .hero-art,.hero-art img{height:285px;min-height:285px}
+ .hero-art{box-shadow:9px 9px 0 #d9cbb5}
+ .hero-caption{right:10px;bottom:10px}
+ .trust-row{padding:17px 0}
+ .section{padding:55px 0}
+ .section-head h2{font-size:2.25rem}
+ .category-grid{gap:10px}
+ .category,.category img{height:165px;min-height:165px}
+ .category-label{left:12px;bottom:12px}
+ .category-label strong{font-size:1.13rem}
+ .products{grid-template-columns:1fr;gap:14px}
+ .product{display:grid;grid-template-columns:38% minmax(0,1fr);border-radius:6px}
+ .product-media{min-height:205px;display:flex;align-items:center}
+ .product-media img{height:100%;min-height:205px;max-height:260px;padding:7px}
+ .product-body{padding:14px 13px;display:flex;flex-direction:column}
+ .product h3{font-size:1.08rem;margin:6px 0}
+ .product p{font-size:.8rem;line-height:1.55;min-height:0;margin-bottom:10px}
+ .product .btn{font-size:.76rem;padding:10px 7px;margin-top:auto}
+ .story-grid{grid-template-columns:1fr;gap:30px}
+ .story-image img{height:300px}
+ .story-copy h2{font-size:2.4rem}
+ .location-layout{grid-template-columns:1fr}
+ .location-map,.location-map iframe{height:290px;min-height:290px}
+ #promo-video .video-gallery{grid-template-columns:1fr!important}
+ .quick-contact{right:12px;bottom:12px;padding:11px 15px}
+}
+@media(max-width:370px){
+ .product{grid-template-columns:34% minmax(0,1fr)}
+ .product-body{padding:11px 9px}
+ .product .btn{font-size:.7rem}
+}
+
+</style></head>
+<body>
+<div class="topline"><div class="wrap"><span>जोधपुर, राजस्थान</span><span>हस्तनिर्मित अंदाज़ • घर के लिए खास</span></div></div>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="brandmark">ज</span><span>जगदम्बा बाड़मेरी<br>फर्नीचर</span></a><nav class="navlinks" id="navlinks"><a href="#home">होम</a><a href="#categories">कलेक्शन</a><a href="#products">फर्नीचर</a><a href="#story">हमारे बारे में</a><a href="#location">लोकेशन</a><a href="#contact">संपर्क</a></nav><div class="nav-actions"><button class="lang" id="langToggle">English</button><a class="nav-cta" href="#contact">हमसे बात करें ↗</a><button class="menu" id="menu" aria-label="मेन्यू">☰</button></div></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-layout"><div class="hero-copy"><div class="kicker">जोधपुर की फर्नीचर परंपरा</div><h1>हर घर की<br><em>अपनी कहानी</em></h1><p>खूबसूरत लकड़ी, बारीक कारीगरी और ऐसा फर्नीचर जो आपके घर को खास एहसास दे। अपने पसंदीदा डिजाइन को खोजें।</p><div class="hero-buttons"><a class="btn" href="#products">कलेक्शन देखें <span>↗</span></a><a class="btn light" href="#contact">हमसे संपर्क करें</a></div></div><div class="hero-art"><img src="./IMG-20261127-WA0043.jpg" loading="eager" fetchpriority="high" decoding="async" alt="जगदम्बा बाड़मेरी फर्नीचर का सुंदर फर्नीचर" onerror="this.src='./IMG-20261126-WA0009.jpg'"><div class="hero-caption"><strong>कारीगरी में खूबसूरती</strong>आपके घर के लिए चुने हुए डिजाइन</div></div></div></section>
+<section id="promo-video" style="padding:42px 16px;background:#f8f5ef;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 style="text-align:center;margin:0 0 10px;color:#6b3f20;">हमारे फर्नीचर वीडियो</h2>
+    <p style="text-align:center;margin:0 0 28px;color:#6b6259;">हमारे शानदार डिज़ाइन और फर्नीचर कलेक्शन के वीडियो देखें</p>
+    <div class="video-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;">
+      <article class="video-card" style="background:#fff;border:1px solid #e8dfd3;border-radius:14px;padding:12px;box-shadow:0 5px 18px rgba(60,35,15,.08);">
+        <h3 style="font-size:18px;margin:4px 4px 12px;color:#4d2d18;">कुर्सी और फर्नीचर वीडियो</h3>
+        <video controls playsinline preload="metadata" loading="lazy" poster="./IMG-20261127-WA0055.jpg" style="width:100%;aspect-ratio:16/9;display:block;background:#111;object-fit:contain;border-radius:10px;">
+          <source src="./gemini_generated_video_5c418da9.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो नहीं चला सकता।
+        </video>
+      </article>
+      <article class="video-card" style="background:#fff;border:1px solid #e8dfd3;border-radius:14px;padding:12px;box-shadow:0 5px 18px rgba(60,35,15,.08);">
+        <h3 style="font-size:18px;margin:4px 4px 12px;color:#4d2d18;">फर्नीचर का शानदार कलेक्शन</h3>
+        <video controls playsinline preload="metadata" loading="lazy" poster="./IMG-20261127-WA0043.jpg" style="width:100%;aspect-ratio:16/9;display:block;background:#111;object-fit:contain;border-radius:10px;">
+          <source src="./1996478_1796109562609494.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो नहीं चला सकता।
+        </video>
+      </article>
+      <article class="video-card" style="background:#fff;border:1px solid #e8dfd3;border-radius:14px;padding:12px;box-shadow:0 5px 18px rgba(60,35,15,.08);">
+        <h3 style="font-size:18px;margin:4px 4px 12px;color:#4d2d18;">नया फर्नीचर वीडियो</h3>
+        <video controls playsinline preload="metadata" loading="lazy" poster="./IMG-20261126-WA0011.jpg" style="width:100%;aspect-ratio:16/9;display:block;background:#111;object-fit:contain;border-radius:10px;">
+          <source src="./gemini_generated_video_d33ad7fa.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो नहीं चला सकता।
+        </video>
+      </article>
+      <article class="video-card" style="background:#fff;border:1px solid #e8dfd3;border-radius:14px;padding:12px;box-shadow:0 5px 18px rgba(60,35,15,.08);">
+        <h3 style="font-size:18px;margin:4px 4px 12px;color:#4d2d18;">नया फर्नीचर वीडियो</h3>
+        <video controls playsinline preload="metadata" loading="lazy" poster="./IMG-20261127-WA0040(1).jpg" style="width:100%;aspect-ratio:16/9;display:block;background:#111;object-fit:contain;border-radius:10px;">
+          <source src="./742474911_1796119532637786.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो नहीं चला सकता।
+        </video>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="trust"><div class="wrap trust-row"><div class="trust-item"><span class="trust-icon">✧</span><span>खूबसूरत डिजाइन</span></div><div class="trust-item"><span class="trust-icon">⌂</span><span>घर और ऑफिस के लिए</span></div><div class="trust-item"><span class="trust-icon">✦</span><span>बारीक कारीगरी</span></div></div></div>
+<section class="section" id="categories"><div class="wrap"><div class="section-head"><div><div class="kicker">अपनी पसंद चुनें</div><h2>फर्नीचर की दुनिया</h2></div><p>हर कमरे और हर जरूरत के लिए अलग अंदाज़।</p></div><div class="category-grid"><button class="category" data-jump="sofa"><img src="./IMG-20261127-WA0051.jpg" loading="lazy" decoding="async" alt="सोफा" onerror="this.src='./IMG-20261126-WA0009.jpg'"><span class="category-label"><small>आराम और अंदाज़</small><strong>सोफा सेट</strong></span></button><button class="category" data-jump="bed"><img src="./IMG-20261127-WA0040(1).jpg" loading="lazy" decoding="async" alt="बेड" onerror="this.src='./IMG-20261126-WA0009.jpg'"><span class="category-label"><small>सुकून भरी नींद</small><strong>बेड</strong></span></button><button class="category" data-jump="dining"><img src="./IMG-20261126-WA0011.jpg" loading="lazy" decoding="async" alt="डाइनिंग" onerror="this.src='./IMG-20261126-WA0009.jpg'"><span class="category-label"><small>साथ बैठने का पल</small><strong>डाइनिंग</strong></span></button><button class="category" data-jump="other"><img src="./IMG-20261127-WA0011.jpg" loading="lazy" decoding="async" alt="अन्य फर्नीचर" onerror="this.src='./IMG-20261126-WA0009.jpg'"><span class="category-label"><small>घर की खास चीज़ें</small><strong>अन्य कलेक्शन</strong></span></button></div></div></section>
+<section class="section products-section" id="products"><div class="wrap"><div class="section-head"><div><div class="kicker">हमारा चुना हुआ कलेक्शन</div><h2>आपके लिए खास</h2></div><p>प्रोडक्ट की कीमत और उपलब्धता जानने के लिए सीधे WhatsApp पर पूछें।</p></div><div class="filters" id="filters"><button class="filter active" data-cat="all">सभी प्रोडक्ट</button><button class="filter" data-cat="sofa">सोफा</button><button class="filter" data-cat="bed">बेड</button><button class="filter" data-cat="dining">डाइनिंग</button><button class="filter" data-cat="other">अन्य</button></div><div class="products" id="productsGrid"></div></div></section>
+<section class="section story" id="story"><div class="wrap story-grid"><div class="story-image"><img src="./file_000000004c308211ab5e3ce50ffa0b24.webp" loading="lazy" decoding="async" alt="फर्नीचर और घर का इंटीरियर" loading="lazy" onerror="this.src='./IMG-20261126-WA0009.jpg'"><div class="story-stamp">आपके घर के लिए</div></div><div class="story-copy"><div class="kicker">जगदम्बा बाड़मेरी फर्नीचर</div><h2>जहाँ कारीगरी<br>मिलती है अपनापन से</h2><p>हम आपके घर और ऑफिस के लिए सुंदर और उपयोगी फर्नीचर चुनने में मदद करते हैं। हमारे कलेक्शन में नक्काशीदार लकड़ी के डिजाइन से लेकर रोज़मर्रा के काम आने वाले फर्नीचर तक कई विकल्प हैं।</p><div class="story-points"><span>सुंदर डिजाइन</span><span>सहयोगी सेवा</span></div><a class="btn" href="#contact">हमसे बात करें ↗</a></div></div></section>
+<section class="location-section" id="location"><div class="wrap location-layout"><div class="location-copy"><div class="kicker">हमारी दुकान पर आपका स्वागत है</div><h2>हमारी दुकान की लोकेशन</h2><p>जगदम्बा बाड़मेरी फर्नीचर, जोधपुर में अपने पसंदीदा फर्नीचर को देखने के लिए दुकान पर पधारें। Google Maps पर लोकेशन खोलें और रास्ता पाएँ।</p><div class="location-actions"><a class="btn" href="https://maps.app.goo.gl/L47s27rSbANZ1v2u8?g_st=ac" target="_blank" rel="noopener">Google Maps पर देखें ↗</a><a class="btn light" href="https://maps.app.goo.gl/L47s27rSbANZ1v2u8?g_st=ac" target="_blank" rel="noopener">रास्ता पाएँ</a></div></div><div class="location-map"><iframe title="जगदम्बा बाड़मेरी फर्नीचर जोधपुर का Google Map" src="https://www.google.com/maps?q=Jagadamba%20Barmeri%20Furniture%20Jodhpur&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-layout"><div><div class="kicker">आपकी पसंद, हमारा साथ</div><h2>आइए, आपके घर के लिए कुछ खास चुनें।</h2><p>कीमत, उपलब्धता या ऑर्डर की जानकारी के लिए हमसे संपर्क करें।</p></div><div class="contact-details"><div class="contact-row"><span>बाबूलाल जी</span><a href="tel:+919829231227">9829231227</a></div><div class="contact-row"><span>भगराज जी</span><a href="tel:+917412879253">7412879253</a></div><div class="contact-buttons"><a class="btn" href="tel:+919829231227">☎ कॉल करें</a><a class="btn light" href="https://wa.me/917412879253?text=Namaste%2C%20mujhe%20furniture%20ki%20jankari%20chahiye" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><div><span class="footer-brand">जगदम्बा बाड़मेरी फर्नीचर</span> · जोधपुर, राजस्थान<br>© <span id="year"></span> सभी अधिकार सुरक्षित</div><div>Designed with care · <span class="signature">BHAGRAJ</span></div></div></footer>
+<div id="photoViewer" role="dialog" aria-modal="true"><button id="closeViewer" aria-label="बंद करें">×</button><img id="viewerImage" alt="फर्नीचर की फोटो"></div>
+<script>
+const furniture = [
+ {name:"नक्काशीदार लकड़ी का सोफा सेट",category:"sofa",label:"सोफा सेट",description:"एक बड़ा सोफा और दो कुर्सियों वाला सुंदर नक्काशीदार लकड़ी का सेट।",image:"./file_00000000924c821198e2faa162457250.webp"},
+ {name:"नक्काशीदार लकड़ी का सोफा (IMG-20261127-WA0051)",category:"sofa",label:"सोफा",description:"वर्कशॉप में तैयार किया गया नक्काशीदार लकड़ी का सोफा।",image:"./IMG-20261127-WA0051.jpg"},
+
+ {name:"बड़ा नक्काशीदार लकड़ी का झूला",category:"other",label:"झूला",description:"भव्य नक्काशीदार लकड़ी का बड़ा झूला।",image:"./IMG-20261127-WA0011.jpg"},
+
+ {name:"नक्काशीदार लकड़ी का मंदिर",category:"other",label:"मंदिर",description:"गहरे रंग की लकड़ी का सुंदर नक्काशीदार पूजा घर।",image:"./IMG-20261126-WA0020.jpg"},
+
+ {name:"लकड़ी की डाइनिंग टेबल सेट",category:"dining",label:"डाइनिंग",description:"चमकदार पॉलिश और मजबूत लकड़ी का डाइनिंग टेबल सेट।",image:"./IMG-20261126-WA0011.jpg"},
+
+ {name:"Dressing Table",category:"other",label:"Dressing Table",description:"सुंदर लकड़ी की ड्रेसिंग टेबल। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./file_00000000e4c48211b4975bde45f7ca36.webp"},
+
+ {name:"6×6 नक्काशीदार लकड़ी का बेड",category:"bed",label:"बेड",description:"6×6 फीट का सुंदर नक्काशीदार लकड़ी का बेड।",image:"./IMG-20261127-WA0040(1).jpg"},
+ {name:"लकड़ी का बेड",category:"bed",label:"लकड़ी का बेड",description:"सुंदर और मजबूत लकड़ी का बेड। कीमत और उपलब्धता के लिए WhatsApp पर पूछें।",image:"./file_0000000024d8821189589e317fc42a9e.webp"},
+ {name:"स्टोरेज बेड",category:"bed",label:"स्टोरेज बेड",description:"साइड में बड़े स्टोरेज ड्रॉअर वाला मजबूत लकड़ी का बेड। कीमत और उपलब्धता के लिए WhatsApp पर पूछें।",image:"./file_00000000bf888211bd4b688e9c1514ef.webp"},
+ {name:"लकड़ी का सोफा",category:"sofa",label:"लकड़ी का सोफा",description:"सुंदर लकड़ी का सोफा। कीमत और उपलब्धता के लिए WhatsApp पर पूछें।",image:"./file_00000000be588211a8bc9fd50e75e119.webp"},
+
+ {name:"नक्काशीदार लकड़ी की रॉकिंग चेयर",category:"other",label:"रॉकिंग चेयर",description:"पहियों जैसे नक्काशीदार गोल आधार वाली सुंदर लकड़ी की झूलने वाली कुर्सी।",image:"./IMG-20261127-WA0055.jpg"},
+ {name:"नकाशीदार मंदिर",category:"other",label:"नकाशीदार मंदिर",description:"सुंदर नक्काशीदार लकड़ी का मंदिर। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./IMG-20261128-WA0003.jpg"},
+ {name:"नक्काशीदार लकड़ी का झरोखा",category:"other",label:"झरोखा",description:"सुंदर बारीक नक्काशी वाला लकड़ी का झरोखा। कीमत और जानकारी के लिए WhatsApp पर पूछें।",image:"./file_0000000048548211ba6d683935b4a60c.webp"},
+ {name:"नक्काशीदार लकड़ी की सेंटर टेबल",category:"other",label:"सेंटर टेबल",description:"बारीक नक्काशी वाली खूबसूरत लकड़ी की सेंटर टेबल। कीमत और उपलब्धता के लिए WhatsApp पर पूछें।",image:"./file_00000000e1848211b8dce672151cf15a.webp"},
+ {name:"लकड़ी की स्टडी टेबल",category:"other",label:"स्टडी टेबल",description:"ड्रॉअर और कैबिनेट वाली प्रीमियम लकड़ी की स्टडी टेबल। कीमत और उपलब्धता के लिए WhatsApp पर पूछें।",image:"./file_0000000027388211a9ef572aa3e1b925.webp"},
+
+
+];
+const grid=document.getElementById('productsGrid');
+function render(cat='all'){grid.innerHTML='';furniture.filter(p=>cat==='all'||p.category===cat).forEach(p=>{const card=document.createElement('article');card.className='product';card.innerHTML='<div class="product-media"><img loading="lazy" alt="'+p.name+'" src="'+p.image+'"></div><div class="product-body"><span class="tag">'+p.label+'</span><h3>'+p.name+'</h3><p>'+p.description+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/917412879253?text='+encodeURIComponent('Namaste, mujhe '+p.name+' ke bare me jankari chahiye')+'">कीमत और जानकारी ↗</a></div>';const im=card.querySelector('img');im.addEventListener('error',()=>{if(im.dataset.fallback)return;im.dataset.fallback='1';im.src='./IMG-20261126-WA0009.jpg';});grid.appendChild(card);});}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.cat);});
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat===b.dataset.jump));render(b.dataset.jump);document.getElementById('products').scrollIntoView({behavior:'smooth'});}));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const viewer=document.getElementById('photoViewer'),viewerImg=document.getElementById('viewerImage');grid.addEventListener('click',e=>{const im=e.target.closest('.product img');if(!im)return;viewerImg.src=im.src;viewerImg.alt=im.alt;viewer.classList.add('open');});function closeViewer(){viewer.classList.remove('open');viewerImg.src='';}document.getElementById('closeViewer').addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+render();
 </script>
+<script>
+let isEnglish=false;const langMap={'होम':'Home','कलेक्शन':'Collections','फर्नीचर':'Furniture','हमारे बारे में':'Our story','संपर्क':'Contact','हमसे बात करें':'Talk to us','जोधपुर की फर्नीचर परंपरा':'Jodhpur furniture heritage','हर घर की':'Every home has','अपनी कहानी':'a story','खूबसूरत लकड़ी, बारीक कारीगरी और ऐसा फर्नीचर जो आपके घर को खास एहसास दे। अपने पसंदीदा डिजाइन को खोजें।':'Beautiful wood, fine craftsmanship and furniture that gives your home a special feeling. Find your favourite design.','कलेक्शन देखें':'Explore collection','हमसे संपर्क करें':'Contact us','कारीगरी में खूबसूरती':'Beauty in craftsmanship','आपके घर के लिए चुने हुए डिजाइन':'Selected designs for your home','खूबसूरत डिजाइन':'Beautiful design','घर और ऑफिस के लिए':'For home and office','बारीक कारीगरी':'Fine craftsmanship','अपनी पसंद चुनें':'Choose your style','फर्नीचर की दुनिया':'Furniture world','हर कमरे और हर जरूरत के लिए अलग अंदाज़।':'A style for every room and need.','आराम और अंदाज़':'Comfort & style','सोफा सेट':'Sofa sets','सुकून भरी नींद':'Restful sleep','बेड':'Beds','साथ बैठने का पल':'Moments together','डाइनिंग':'Dining','घर की खास चीज़ें':'Home accents','अन्य कलेक्शन':'More collection','हमारा चुना हुआ कलेक्शन':'Our curated collection','आपके लिए खास':'Selected for you','प्रोडक्ट की कीमत और उपलब्धता जानने के लिए सीधे WhatsApp पर पूछें。':'Ask us on WhatsApp for product prices and availability.','सभी प्रोडक्ट':'All products','आपकी पसंद, हमारा साथ':'Your choice, our care','आइए, आपके घर के लिए कुछ खास चुनें।':'Let’s choose something special for your home.','कीमत, उपलब्धता या ऑर्डर की जानकारी के लिए हमसे संपर्क करें。':'Contact us for pricing, availability or orders.','कीमत और जानकारी ↗':'Price & details ↗','जहाँ कारीगरी':'Where craftsmanship','मिलती है अपनापन से':'feels like home','हम आपके घर और ऑफिस के लिए सुंदर और उपयोगी फर्नीचर चुनने में मदद करते हैं। हमारे कलेक्शन में नक्काशीदार लकड़ी के डिजाइन से लेकर रोज़मर्रा के काम आने वाले फर्नीचर तक कई विकल्प हैं।':'We help you choose beautiful and useful furniture for your home and office. Our collection offers carved wood designs and practical everyday furniture.','सुंदर डिजाइन':'Beautiful designs','सहयोगी सेवा':'Helpful service','आइए, आपके घर के लिए कुछ खास चुनें।':'Let’s find something special for your home.','कॉल करें':'Call us','बंद करें':'Close'};
+function toggleLanguage(){isEnglish=!isEnglish;document.getElementById('langToggle').textContent=isEnglish?'हिन्दी':'English';document.documentElement.lang=isEnglish?'en':'hi';document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0&&el.textContent.trim()){const t=el.textContent.trim();if(isEnglish&&langMap[t])el.textContent=el.textContent.replace(t,langMap[t]);else if(!isEnglish){for(const [hi,en] of Object.entries(langMap)){if(t===en){el.textContent=el.textContent.replace(en,hi);break;}}}}});}
+document.getElementById('langToggle').addEventListener('click',toggleLanguage);
+</script><a class="quick-contact" href="https://wa.me/917412879253?text=Namaste%2C%20mujhe%20furniture%20ki%20jankari%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp पर संपर्क करें"><span>◉</span> WhatsApp पर संपर्क करें</a>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBESY-mxy0aKbLsYLQZrnFR662QmJdOQjY",
+  authDomain: "jagatamba-barmeri-furniture.firebaseapp.com",
+  projectId: "jagatamba-barmeri-furniture",
+  storageBucket: "jagatamba-barmeri-furniture.firebasestorage.app",
+  messagingSenderId: "894053820223",
+  appId: "1:894053820223:web:69a169b589a7d2a669158a"
+});
+const db = getFirestore(app);
+let liveProducts = [];
+let activeCategory = "all";
+function renderLiveProducts() {
+  const grid = document.getElementById("productsGrid");
+  if (!grid || !liveProducts.length) return;
+  const items = liveProducts.filter(p => activeCategory === "all" || p.category === activeCategory);
+  grid.innerHTML = "";
+  items.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
+    const media = document.createElement("div"); media.className = "product-media";
+    const img = document.createElement("img"); img.loading = "lazy"; img.alt = p.name || "Furniture"; img.src = p.image || "";
+    media.appendChild(img);
+    const body = document.createElement("div"); body.className = "product-body";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = p.label || p.category || "Furniture";
+    const title = document.createElement("h3"); title.textContent = p.name || "";
+    const desc = document.createElement("p"); desc.textContent = p.description || "";
+    const link = document.createElement("a"); link.className = "btn"; link.target = "_blank"; link.rel = "noopener";
+    link.href = "https://wa.me/917412879253?text=" + encodeURIComponent("Namaste, mujhe " + (p.name || "furniture") + " ke bare me jankari chahiye");
+    link.textContent = "कीमत और जानकारी ↗";
+    body.append(tag,title,desc,link); card.append(media,body); grid.appendChild(card);
+  });
+}
+onSnapshot(query(collection(db,"products"),orderBy("createdAt","desc")), snap => {
+  liveProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
+  if (liveProducts.length) renderLiveProducts();
+}, err => console.warn("Firebase products unavailable; showing website's built-in collection.", err));
+document.getElementById("filters")?.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCategory = b.dataset.cat; setTimeout(renderLiveProducts,0);
+});
+document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+  activeCategory = b.dataset.jump; setTimeout(renderLiveProducts,0);
+}));
+</script>
+
 </body></html>
