@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796578045291",
+    "name": "Drink baar",
+    "category": "other",
+    "label": "Baar",
+    "description": "Sarab rakhane ka baar",
+    "image": "./products/cfafc2c6-a1c2-4479-95fb-c4c2c646037e.webp",
+    "images": [
+      "./products/cfafc2c6-a1c2-4479-95fb-c4c2c646037e.webp"
+    ],
+    "updatedAt": "2026-12-06T17:27:25.292Z",
+    "createdAt": "2026-12-06T17:27:25.292Z"
+  },
+  {
     "id": "product-1796577722925",
     "name": "बेड",
     "category": "bed",
