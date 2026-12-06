@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796556250924",
+    "name": "बेड",
+    "category": "bed",
+    "label": "शीशम की लकड़ी का बेड",
+    "description": "",
+    "image": "./products/901e27ed-8330-4be1-ba1e-cd7eb449f43a.webp",
+    "images": [
+      "./products/901e27ed-8330-4be1-ba1e-cd7eb449f43a.webp"
+    ],
+    "updatedAt": "2026-12-06T11:24:10.926Z",
+    "createdAt": "2026-12-06T11:24:10.926Z"
+  },
+  {
     "id": "product-1796553010239",
     "name": "सोफा",
     "category": "sofa",
