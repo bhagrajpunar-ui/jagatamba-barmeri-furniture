@@ -1,5 +1,15 @@
 [
   {
+    "id": "product-1796553642644",
+    "name": "Sofa",
+    "category": "sofa",
+    "label": "Sofa set",
+    "description": "",
+    "image": "./products/bdcbfc93-dba8-4726-a4ef-773d2001ad01.webp",
+    "updatedAt": "2026-12-06T10:40:42.646Z",
+    "createdAt": "2026-12-06T10:40:42.646Z"
+  },
+  {
     "id": "product-1796553010239",
     "name": "सोफा",
     "category": "sofa",
