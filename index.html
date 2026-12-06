@@ -92,6 +92,135 @@ footer{background:#14271f;padding:36px 0}footer .signature{color:#d9b77e}
 @media(max-width:650px){.nav{height:72px}.hero{padding:28px 0 35px}.hero h1{font-size:2.85rem;letter-spacing:-1px;margin:18px 0}.hero-art,.hero-art img{height:285px;min-height:285px}.hero-art{box-shadow:10px 10px 0 #d8c8ae}.hero-caption{right:12px;bottom:12px}.trust-row{padding:18px 0}.trust-item{font-size:.7rem}.section{padding:58px 0}.section-head{margin-bottom:27px}.category-grid{gap:11px}.category,.category img{height:175px;min-height:175px}.category-label{left:13px;bottom:13px}.category-label strong{font-size:1.2rem}.products{gap:15px}.product-media img{height:100%;min-height:215px;padding:7px}.product-body{padding:14px 12px}.product h3{font-size:1.15rem}.story-image{box-shadow:-9px 9px 0 #eee5d7}.story-image img{height:300px}.location-layout{gap:14px}.location-map,.location-map iframe{height:300px;min-height:300px}.quick-contact{right:14px;bottom:14px;padding:12px 16px}.quick-contact span{font-size:17px}}
 @media(max-width:380px){.hero h1{font-size:2.45rem}.quick-contact{font-size:12px}}
 
+
+/* ===== JAGATAMBA BARME RI — PREMIUM REDESIGN ===== */
+:root{
+ --pine:#17372b;--pine2:#244b39;--clay:#b58a55;--cream:#f5f0e6;
+ --paper:#fffdf8;--ink:#202820;--muted:#74766d;--line:#e7dfd2;
+ --serif:"Playfair Display",Georgia,serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--paper);color:var(--ink);font-size:15px}
+.topline{background:#13291f;color:#e9dfce;padding:8px 0;font-size:11px;letter-spacing:1.1px}
+header{background:rgba(255,253,248,.96);border-bottom:1px solid #e9e1d5;box-shadow:0 8px 30px #18291d0a}
+.nav{height:78px}
+.brand{font-size:1rem;letter-spacing:.1px;color:var(--pine)}
+.brandmark{border-radius:50%;background:#f2eadc;border:1px solid #c5a477;color:var(--pine);width:44px;height:44px}
+.navlinks{gap:clamp(14px,2.1vw,28px);font-size:.86rem}
+.navlinks a{position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--clay);transition:right .2s}
+.navlinks a:hover:after{right:0}
+.nav-cta,.btn{border-radius:5px}
+.nav-cta{padding:12px 18px;box-shadow:0 6px 16px #17372b18}
+.hero{padding:clamp(38px,6vw,82px) 0;background:linear-gradient(115deg,#f4efe5,#eee5d6)}
+.hero-layout{grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,84px)}
+.hero-copy{padding:20px 0}
+.hero h1{font-family:var(--serif);font-size:clamp(3.2rem,6.2vw,5.8rem);line-height:1.04;letter-spacing:-1.8px;color:#17372b;margin:22px 0}
+.hero h1 em{color:#a97b48}
+.hero p{font-size:1rem;line-height:1.95;color:#6e7067}
+.hero-art{min-height:470px;border-radius:4px;box-shadow:18px 18px 0 #d9cbb5}
+.hero-art img{height:470px;object-fit:cover}
+.hero-caption{right:18px;left:auto;bottom:18px;border-left:3px solid var(--clay);box-shadow:0 12px 35px #21180d18}
+.btn{padding:14px 22px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #17372b20}
+.btn.light{background:#fffaf1}
+.trust{background:#fffdf8}
+.trust-row{padding:24px 0}
+.trust-item{font-size:.86rem;letter-spacing:.2px}
+.trust-icon{color:var(--clay)}
+.section{padding:clamp(62px,7vw,100px) 0}
+.section-head{margin-bottom:34px}
+.section-head h2,.story-copy h2,.contact h2,.location-copy h2{font-family:var(--serif);letter-spacing:-.7px}
+.section-head h2{font-size:clamp(2.25rem,4.2vw,3.5rem)}
+.section-head p{line-height:1.85}
+.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.category,.category img{height:250px;min-height:250px}
+.category{border-radius:5px;box-shadow:0 8px 22px #241a0c0c}
+.category:after{background:linear-gradient(0deg,#10271fd9 0%,#10271f00 72%)}
+.category-label{left:20px;bottom:18px}
+.category-label strong{font-size:1.5rem}
+.products-section{background:#f4efe5}
+.filters{gap:9px}
+.filter{border-radius:30px;padding:10px 19px;background:#fffaf2;border-color:#ded3c2}
+.filter.active,.filter:hover{background:var(--pine);border-color:var(--pine)}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{border:1px solid #e6ddcf;border-radius:7px;overflow:hidden;background:#fffdf8;box-shadow:0 8px 25px #291c0d08;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 18px 38px #291c0d14}
+.product-media{background:linear-gradient(145deg,#f1eadd,#e7dccb)}
+.product-media img{height:285px;object-fit:contain;padding:18px}
+.product-body{padding:21px}
+.tag{letter-spacing:1.4px}
+.product h3{font-size:1.34rem;line-height:1.35}
+.product p{min-height:3.2em;line-height:1.75}
+.product .btn{border-radius:4px}
+.story{background:#fffdf8}
+.story-grid{gap:clamp(35px,6vw,80px)}
+.story-image{border-radius:4px;box-shadow:-14px 14px 0 #eee5d8}
+.story-image img{height:460px}
+.story-stamp{border-radius:3px;background:var(--clay)}
+.story-copy h2{font-size:clamp(2.35rem,4.4vw,3.7rem)}
+.location-section{background:#f4efe5}
+.location-layout{gap:20px}
+.location-copy{border-radius:5px;background:var(--pine)}
+.location-map{border-radius:5px;overflow:hidden}
+.location-map iframe{filter:saturate(.78)}
+#promo-video{background:#f4efe5!important;padding:clamp(55px,7vw,90px) 16px!important}
+#promo-video h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem)!important;color:var(--pine)!important}
+#promo-video p{color:var(--muted)!important}
+#promo-video .video-card{border:1px solid var(--line)!important;border-radius:7px!important;padding:12px!important;box-shadow:0 10px 28px #291c0d0b!important}
+#promo-video .video-card h3{color:var(--pine)!important}
+#promo-video video{border-radius:4px!important}
+.contact{background:linear-gradient(135deg,#f4eee2,#ece2d2)}
+.contact-details{border-radius:6px;background:#fffdf8}
+.contact .btn{border-radius:4px}
+footer{background:#13291f}
+.quick-contact{border-radius:30px;box-shadow:0 10px 28px #12281f35}
+:focus-visible{outline:3px solid #c69a62;outline-offset:3px}
+@media(max-width:900px){
+ .hero-layout{grid-template-columns:1fr 1fr;gap:24px}
+ .hero-art,.hero-art img{height:390px;min-height:390px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .nav{height:70px}
+ .brand{font-size:.86rem}
+ .hero{padding:27px 0 34px}
+ .hero-layout{grid-template-columns:1fr;gap:23px}
+ .hero-copy{padding:8px 0 0}
+ .hero h1{font-size:clamp(2.7rem,12vw,3.5rem);margin:15px 0}
+ .hero-art,.hero-art img{height:285px;min-height:285px}
+ .hero-art{box-shadow:9px 9px 0 #d9cbb5}
+ .hero-caption{right:10px;bottom:10px}
+ .trust-row{padding:17px 0}
+ .section{padding:55px 0}
+ .section-head h2{font-size:2.25rem}
+ .category-grid{gap:10px}
+ .category,.category img{height:165px;min-height:165px}
+ .category-label{left:12px;bottom:12px}
+ .category-label strong{font-size:1.13rem}
+ .products{grid-template-columns:1fr;gap:14px}
+ .product{display:grid;grid-template-columns:38% minmax(0,1fr);border-radius:6px}
+ .product-media{min-height:205px;display:flex;align-items:center}
+ .product-media img{height:100%;min-height:205px;max-height:260px;padding:7px}
+ .product-body{padding:14px 13px;display:flex;flex-direction:column}
+ .product h3{font-size:1.08rem;margin:6px 0}
+ .product p{font-size:.8rem;line-height:1.55;min-height:0;margin-bottom:10px}
+ .product .btn{font-size:.76rem;padding:10px 7px;margin-top:auto}
+ .story-grid{grid-template-columns:1fr;gap:30px}
+ .story-image img{height:300px}
+ .story-copy h2{font-size:2.4rem}
+ .location-layout{grid-template-columns:1fr}
+ .location-map,.location-map iframe{height:290px;min-height:290px}
+ #promo-video .video-gallery{grid-template-columns:1fr!important}
+ .quick-contact{right:12px;bottom:12px;padding:11px 15px}
+}
+@media(max-width:370px){
+ .product{grid-template-columns:34% minmax(0,1fr)}
+ .product-body{padding:11px 9px}
+ .product .btn{font-size:.7rem}
+}
+
 </style></head>
 <body>
 <div class="topline"><div class="wrap"><span>जोधपुर, राजस्थान</span><span>हस्तनिर्मित अंदाज़ • घर के लिए खास</span></div></div>
