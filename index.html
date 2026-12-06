@@ -312,4 +312,53 @@ let isEnglish=false;const langMap={'होम':'Home','कलेक्शन':'C
 function toggleLanguage(){isEnglish=!isEnglish;document.getElementById('langToggle').textContent=isEnglish?'हिन्दी':'English';document.documentElement.lang=isEnglish?'en':'hi';document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0&&el.textContent.trim()){const t=el.textContent.trim();if(isEnglish&&langMap[t])el.textContent=el.textContent.replace(t,langMap[t]);else if(!isEnglish){for(const [hi,en] of Object.entries(langMap)){if(t===en){el.textContent=el.textContent.replace(en,hi);break;}}}}});}
 document.getElementById('langToggle').addEventListener('click',toggleLanguage);
 </script><a class="quick-contact" href="https://wa.me/917412879253?text=Namaste%2C%20mujhe%20furniture%20ki%20jankari%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp पर संपर्क करें"><span>◉</span> WhatsApp पर संपर्क करें</a>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBESY-mxy0aKbLsYLQZrnFR662QmJdOQjY",
+  authDomain: "jagatamba-barmeri-furniture.firebaseapp.com",
+  projectId: "jagatamba-barmeri-furniture",
+  storageBucket: "jagatamba-barmeri-furniture.firebasestorage.app",
+  messagingSenderId: "894053820223",
+  appId: "1:894053820223:web:69a169b589a7d2a669158a"
+});
+const db = getFirestore(app);
+let liveProducts = [];
+let activeCategory = "all";
+function renderLiveProducts() {
+  const grid = document.getElementById("productsGrid");
+  if (!grid || !liveProducts.length) return;
+  const items = liveProducts.filter(p => activeCategory === "all" || p.category === activeCategory);
+  grid.innerHTML = "";
+  items.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
+    const media = document.createElement("div"); media.className = "product-media";
+    const img = document.createElement("img"); img.loading = "lazy"; img.alt = p.name || "Furniture"; img.src = p.image || "";
+    media.appendChild(img);
+    const body = document.createElement("div"); body.className = "product-body";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = p.label || p.category || "Furniture";
+    const title = document.createElement("h3"); title.textContent = p.name || "";
+    const desc = document.createElement("p"); desc.textContent = p.description || "";
+    const link = document.createElement("a"); link.className = "btn"; link.target = "_blank"; link.rel = "noopener";
+    link.href = "https://wa.me/917412879253?text=" + encodeURIComponent("Namaste, mujhe " + (p.name || "furniture") + " ke bare me jankari chahiye");
+    link.textContent = "कीमत और जानकारी ↗";
+    body.append(tag,title,desc,link); card.append(media,body); grid.appendChild(card);
+  });
+}
+onSnapshot(query(collection(db,"products"),orderBy("createdAt","desc")), snap => {
+  liveProducts = snap.docs.map(d => ({id:d.id,...d.data()}));
+  if (liveProducts.length) renderLiveProducts();
+}, err => console.warn("Firebase products unavailable; showing website's built-in collection.", err));
+document.getElementById("filters")?.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCategory = b.dataset.cat; setTimeout(renderLiveProducts,0);
+});
+document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+  activeCategory = b.dataset.jump; setTimeout(renderLiveProducts,0);
+}));
+</script>
+
 </body></html>
