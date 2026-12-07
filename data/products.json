@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796664077152",
+    "name": "Mirror",
+    "category": "other",
+    "label": "Mirror frem",
+    "description": "",
+    "image": "./products/f40aa247-b5c0-478d-95a7-8cefca029d36.webp",
+    "images": [
+      "./products/f40aa247-b5c0-478d-95a7-8cefca029d36.webp"
+    ],
+    "updatedAt": "2026-12-07T17:21:17.153Z",
+    "createdAt": "2026-12-07T17:21:17.153Z"
+  },
+  {
     "id": "product-1796663589639",
     "name": "Bed",
     "category": "bed",
