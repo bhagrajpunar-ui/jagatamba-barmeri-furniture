@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796663589639",
+    "name": "Bed",
+    "category": "bed",
+    "label": "Lakadi bed",
+    "description": "",
+    "image": "./products/ecf723bf-b062-4038-b22f-4237472ee5c0.webp",
+    "images": [
+      "./products/ecf723bf-b062-4038-b22f-4237472ee5c0.webp"
+    ],
+    "updatedAt": "2026-12-07T17:13:09.640Z",
+    "createdAt": "2026-12-07T17:13:09.641Z"
+  },
+  {
     "id": "product-1796663202903",
     "name": "Bed",
     "category": "bed",
