@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796664442415",
+    "name": "Chair",
+    "category": "other",
+    "label": "Chair",
+    "description": "",
+    "image": "./products/319ff8fe-ac2d-4a7a-9d73-18938286c618.webp",
+    "images": [
+      "./products/319ff8fe-ac2d-4a7a-9d73-18938286c618.webp"
+    ],
+    "updatedAt": "2026-12-07T17:27:22.417Z",
+    "createdAt": "2026-12-07T17:27:22.417Z"
+  },
+  {
     "id": "product-1796664333769",
     "name": "Box",
     "category": "other",
