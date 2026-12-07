@@ -233,13 +233,20 @@ footer .footer-row{display:flex!important;flex-direction:column!important;justif
 footer .footer-row>div{width:100%;text-align:center!important}
 footer .creator-mark{margin-inline:auto!important;justify-content:center!important}
 
-/* Place the designer badge directly beside the furniture business name */
-footer .footer-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}
-footer .footer-brandline{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:18px!important;width:100%;text-align:center!important}
-footer .footer-brandline>span{display:inline-block}
-footer .creator-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important;vertical-align:middle}
-footer .footer-copyright{width:100%;text-align:center!important}
-@media(max-width:650px){footer .footer-brandline{gap:10px!important;flex-direction:column!important}footer .creator-mark{margin-top:2px!important}}
+
+/* Final footer brand row: business name and actual designer logo side-by-side */
+footer .footer-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+footer .footer-brandline{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:16px!important;width:100%!important;text-align:center!important}
+footer .footer-business-name{display:inline-block!important;white-space:nowrap!important}
+footer .creator-mark{display:inline-flex!important;flex:0 1 260px!important;width:260px!important;max-width:34vw!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;line-height:0!important}
+footer .creator-mark img{display:block!important;width:100%!important;height:auto!important;max-height:76px!important;object-fit:contain!important}
+footer .footer-copyright{width:100%!important;text-align:center!important}
+@media(max-width:650px){
+ footer .footer-brandline{flex-wrap:wrap!important;gap:8px!important}
+ footer .footer-business-name{white-space:normal!important}
+ footer .creator-mark{flex-basis:220px!important;width:220px!important;max-width:70vw!important}
+ footer .creator-mark img{max-height:64px!important}
+}
 </style></head>
 <body>
 <div class="topline"><div class="wrap"><span>जोधपुर, राजस्थान</span><span>हस्तनिर्मित अंदाज़ • घर के लिए खास</span></div></div>
@@ -289,7 +296,7 @@ footer .footer-copyright{width:100%;text-align:center!important}
 <section class="location-section" id="location"><div class="wrap location-layout"><div class="location-copy"><div class="kicker">हमारी दुकान पर आपका स्वागत है</div><h2>हमारी दुकान की लोकेशन</h2><p>जगदम्बा बाड़मेरी फर्नीचर, जोधपुर में अपने पसंदीदा फर्नीचर को देखने के लिए दुकान पर पधारें। Google Maps पर लोकेशन खोलें और रास्ता पाएँ।</p><div class="location-actions"><a class="btn" href="https://maps.app.goo.gl/L47s27rSbANZ1v2u8?g_st=ac" target="_blank" rel="noopener">Google Maps पर देखें ↗</a><a class="btn light" href="https://maps.app.goo.gl/L47s27rSbANZ1v2u8?g_st=ac" target="_blank" rel="noopener">रास्ता पाएँ</a></div></div><div class="location-map"><iframe title="जगदम्बा बाड़मेरी फर्नीचर जोधपुर का Google Map" src="https://www.google.com/maps?q=Jagadamba%20Barmeri%20Furniture%20Jodhpur&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>
 <section class="contact" id="contact"><div class="wrap contact-layout"><div><div class="kicker">आपकी पसंद, हमारा साथ</div><h2>आइए, आपके घर के लिए कुछ खास चुनें।</h2><p>कीमत, उपलब्धता या ऑर्डर की जानकारी के लिए हमसे संपर्क करें।</p></div><div class="contact-details"><div class="contact-row"><span>बाबूलाल जी</span><a href="tel:+919829231227">9829231227</a></div><div class="contact-row"><span>भगराज जी</span><a href="tel:+917412879253">7412879253</a></div><div class="contact-buttons"><a class="btn" href="tel:+919829231227">☎ कॉल करें</a><a class="btn light" href="https://wa.me/917412879253?text=Namaste%2C%20mujhe%20furniture%20ki%20jankari%20chahiye" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></div></section>
 </main>
-<footer><div class="wrap footer-row"><div class="footer-brandline"><span><span class="footer-brand">जगदम्बा बाड़मेरी फर्नीचर</span> · जोधपुर, राजस्थान</span><a class="creator-mark" href="https://github.com/bhagrajpunar-ui" target="_blank" rel="noopener" aria-label="Web Designed By Bhagraj"><span><small>Web Designed By</small><strong>BHAGRAJ</strong></span></a></div><div class="footer-copyright">© <span id="year"></span> सभी अधिकार सुरक्षित</div></div></footer>
+<footer><div class="wrap footer-row"><div class="footer-brandline"><span class="footer-business-name"><span class="footer-brand">जगदम्बा बाड़मेरी फर्नीचर</span> · जोधपुर, राजस्थान</span><a class="creator-mark" href="https://github.com/bhagrajpunar-ui" target="_blank" rel="noopener" aria-label="Web Designed By Bhagraj"><img src="./assets/bhagraj-web-designed.svg" alt="Web Designed By Bhagraj" loading="lazy"></a></div><div class="footer-copyright">© <span id="year"></span> सभी अधिकार सुरक्षित</div></div></footer>
 <div id="photoViewer" role="dialog" aria-modal="true"><button id="closeViewer" aria-label="बंद करें">×</button><img id="viewerImage" alt="फर्नीचर की फोटो"></div>
 <script>
 const furniture = [
