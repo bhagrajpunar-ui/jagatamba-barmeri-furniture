@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796664333769",
+    "name": "Box",
+    "category": "other",
+    "label": "Bed side box",
+    "description": "",
+    "image": "./products/43d9e72e-f6c8-49c6-8d45-9ecafd1877d3.webp",
+    "images": [
+      "./products/43d9e72e-f6c8-49c6-8d45-9ecafd1877d3.webp"
+    ],
+    "updatedAt": "2026-12-07T17:25:33.770Z",
+    "createdAt": "2026-12-07T17:25:33.770Z"
+  },
+  {
     "id": "product-1796664077152",
     "name": "Mirror",
     "category": "other",
