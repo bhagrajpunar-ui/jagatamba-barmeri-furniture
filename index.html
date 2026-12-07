@@ -234,18 +234,18 @@ footer .footer-row>div{width:100%;text-align:center!important}
 footer .creator-mark{margin-inline:auto!important;justify-content:center!important}
 
 
-/* Final footer brand row: business name and actual designer logo side-by-side */
-footer .footer-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important}
-footer .footer-brandline{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:16px!important;width:100%!important;text-align:center!important}
-footer .footer-business-name{display:inline-block!important;white-space:nowrap!important}
-footer .creator-mark{display:inline-flex!important;flex:0 1 260px!important;width:260px!important;max-width:34vw!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;line-height:0!important}
-footer .creator-mark img{display:block!important;width:100%!important;height:auto!important;max-height:76px!important;object-fit:contain!important}
+
+/* Keep BHAGRAJ logo immediately beside the furniture name, never on a separate line */
+footer .footer-brandline{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important}
+footer .footer-business-name{display:block!important;flex:0 1 auto!important;white-space:nowrap!important;font-size:clamp(12px,1.5vw,18px)!important}
+footer .creator-mark{display:flex!important;flex:0 0 190px!important;width:190px!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;line-height:0!important}
+footer .creator-mark img{display:block!important;width:100%!important;height:auto!important;max-height:62px!important;object-fit:contain!important}
 footer .footer-copyright{width:100%!important;text-align:center!important}
 @media(max-width:650px){
- footer .footer-brandline{flex-wrap:wrap!important;gap:8px!important}
- footer .footer-business-name{white-space:normal!important}
- footer .creator-mark{flex-basis:220px!important;width:220px!important;max-width:70vw!important}
- footer .creator-mark img{max-height:64px!important}
+ footer .footer-brandline{flex-flow:row nowrap!important;gap:7px!important}
+ footer .footer-business-name{white-space:normal!important;flex:1 1 auto!important;font-size:clamp(11px,3.2vw,14px)!important;line-height:1.4!important}
+ footer .creator-mark{flex:0 0 128px!important;width:128px!important}
+ footer .creator-mark img{max-height:48px!important}
 }
 </style></head>
 <body>
