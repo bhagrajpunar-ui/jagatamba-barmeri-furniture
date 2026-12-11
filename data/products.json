@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1796960214088",
+    "name": "Hathi",
+    "category": "other",
+    "label": "Lakadi ka Hathi",
+    "description": "",
+    "image": "./products/02569f0d-a905-4900-b6f3-e003e28cb551.webp",
+    "images": [
+      "./products/02569f0d-a905-4900-b6f3-e003e28cb551.webp"
+    ],
+    "updatedAt": "2026-12-11T03:36:54.089Z",
+    "createdAt": "2026-12-11T03:36:54.089Z"
+  },
+  {
     "id": "product-1796664442415",
     "name": "Chair",
     "category": "other",
