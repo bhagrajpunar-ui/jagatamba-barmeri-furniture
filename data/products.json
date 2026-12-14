@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1797267837492",
+    "name": "Sofa",
+    "category": "other",
+    "label": "Sofa",
+    "description": "",
+    "image": "./products/c7014811-bcea-44c4-83bb-ba77f76ceade.webp",
+    "images": [
+      "./products/c7014811-bcea-44c4-83bb-ba77f76ceade.webp"
+    ],
+    "updatedAt": "2026-12-14T17:03:57.492Z",
+    "createdAt": "2026-12-14T17:03:57.492Z"
+  },
+  {
     "id": "product-1797267398605",
     "name": "Jhulla",
     "category": "other",
