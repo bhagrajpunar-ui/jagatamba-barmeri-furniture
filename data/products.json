@@ -1,18 +1,5 @@
 [
   {
-    "id": "product-1797267484450",
-    "name": "Jhulla",
-    "category": "other",
-    "label": "Jhulla big size",
-    "description": "",
-    "image": "./products/47b78b40-d1bc-49f7-9669-6e6ab1c2aa2b.webp",
-    "images": [
-      "./products/47b78b40-d1bc-49f7-9669-6e6ab1c2aa2b.webp"
-    ],
-    "updatedAt": "2026-12-14T16:58:04.450Z",
-    "createdAt": "2026-12-14T16:58:04.450Z"
-  },
-  {
     "id": "product-1797267398605",
     "name": "Jhulla",
     "category": "other",
