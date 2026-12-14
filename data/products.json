@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1797267398605",
+    "name": "Bed",
+    "category": "bed",
+    "label": "Full size bed",
+    "description": "",
+    "image": "./products/98c9ade9-a5be-417e-8921-4a1edcc8bc2f.webp",
+    "images": [
+      "./products/98c9ade9-a5be-417e-8921-4a1edcc8bc2f.webp"
+    ],
+    "updatedAt": "2026-12-14T16:56:38.607Z",
+    "createdAt": "2026-12-14T16:56:38.609Z"
+  },
+  {
     "id": "product-1797177934057",
     "name": "Bed",
     "category": "bed",
