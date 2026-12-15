@@ -1,5 +1,18 @@
 [
   {
+    "id": "product-1797355727145",
+    "name": "Dressing",
+    "category": "other",
+    "label": "Dressing",
+    "description": "Dressing table",
+    "image": "./products/dc75519c-9b8a-4621-832e-9bdfb286be31.webp",
+    "images": [
+      "./products/dc75519c-9b8a-4621-832e-9bdfb286be31.webp"
+    ],
+    "updatedAt": "2026-12-15T17:28:47.147Z",
+    "createdAt": "2026-12-15T17:28:47.147Z"
+  },
+  {
     "id": "product-1797267837492",
     "name": "Sofa",
     "category": "other",
