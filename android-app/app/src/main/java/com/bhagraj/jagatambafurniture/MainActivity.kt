@@ -41,7 +41,6 @@ data class FurnitureProduct(
     val id: String = "",
     val name: String = "",
     val category: String = "",
-    val price: String = "",
     val imageUrl: String = "",
     val description: String = ""
 )
@@ -200,7 +199,7 @@ private fun CatalogueScreen(modifier: Modifier = Modifier, openExternal: (String
         FirebaseFirestore.getInstance().collection("products").get()
             .addOnSuccessListener { snapshot ->
                 products = snapshot.documents.map { d ->
-                    FurnitureProduct(d.id, d.getString("name") ?: "", d.getString("category") ?: "", d.getString("price") ?: "", d.getString("imageUrl") ?: "", d.getString("description") ?: "")
+                    FurnitureProduct(d.id, d.get("name")?.toString() ?: "", d.get("category")?.toString() ?: "", d.get("imageUrl")?.toString() ?: "", d.get("description")?.toString() ?: "")
                 }
                 loading = false
             }.addOnFailureListener { error = it.localizedMessage ?: "Products लोड नहीं हुए"; loading = false }
@@ -217,7 +216,6 @@ private fun CatalogueScreen(modifier: Modifier = Modifier, openExternal: (String
                     Column(Modifier.padding(16.dp)) {
                         Text(product.category.uppercase(), color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         Text(product.name, color = Pine, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                        if (product.price.isNotBlank()) Text("₹ ${product.price}", color = Pine, fontWeight = FontWeight.SemiBold)
                         if (product.description.isNotBlank()) Text(product.description, color = Color.Gray)
                         Button(onClick = { openExternal("https://wa.me/$PHONE?text=" + Uri.encode("नमस्ते, मुझे ${product.name} के बारे में जानकारी चाहिए।")) }, colors = ButtonDefaults.buttonColors(containerColor = Pine)) { Text("WhatsApp पर पूछें") }
                     }
@@ -231,7 +229,6 @@ private fun CatalogueScreen(modifier: Modifier = Modifier, openExternal: (String
 private fun AdminScreen(modifier: Modifier = Modifier) {
     var name by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Sofa") }
-    var price by remember { mutableStateOf("") }
     var imageUrl by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
@@ -241,16 +238,15 @@ private fun AdminScreen(modifier: Modifier = Modifier) {
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(name, { name = it }, label = { Text("Product Name") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(category, { category = it }, label = { Text("Category") }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(price, { price = it }, label = { Text("Price (₹)") }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
         OutlinedTextField(imageUrl, { imageUrl = it }, label = { Text("Image URL") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(description, { description = it }, label = { Text("Description") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(12.dp))
         Button(onClick = {
             if (name.isBlank()) message = "Product Name जरूरी है।"
             else {
-                val data = mapOf("name" to name.trim(), "category" to category.trim(), "price" to price.trim(), "imageUrl" to imageUrl.trim(), "description" to description.trim(), "createdAt" to System.currentTimeMillis())
+                val data = mapOf("name" to name.trim(), "category" to category.trim(), "imageUrl" to imageUrl.trim(), "description" to description.trim(), "createdAt" to System.currentTimeMillis())
                 FirebaseFirestore.getInstance().collection("products").add(data)
-                    .addOnSuccessListener { message = "प्रोडक्ट सेव हो गया।"; name = ""; price = ""; imageUrl = ""; description = "" }
+                    .addOnSuccessListener { message = "प्रोडक्ट सेव हो गया।"; name = ""; imageUrl = ""; description = "" }
                     .addOnFailureListener { message = it.localizedMessage ?: "सेव नहीं हुआ।" }
             }
         }, colors = ButtonDefaults.buttonColors(containerColor = Pine), modifier = Modifier.fillMaxWidth()) { Text("प्रोडक्ट सेव करें") }
