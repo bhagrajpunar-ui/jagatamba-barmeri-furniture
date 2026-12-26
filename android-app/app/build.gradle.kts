@@ -5,10 +5,10 @@ plugins {
     id("com.google.gms.google-services")
 }
 android {
-    namespace = "com.bhagraj.jagatambafurniture"
+    namespace = "com.jagatambafurniture.barmeri"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.bhagraj.jagatambafurniture"
+        applicationId = "com.jagatambafurniture.barmeri"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
