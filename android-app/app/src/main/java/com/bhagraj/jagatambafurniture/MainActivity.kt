@@ -27,6 +27,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -213,11 +215,26 @@ private fun CatalogueScreen(modifier: Modifier = Modifier, openExternal: (String
         else LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(products) { product ->
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(product.category.uppercase(), color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                        Text(product.name, color = Pine, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                        if (product.description.isNotBlank()) Text(product.description, color = Color.Gray)
-                        Button(onClick = { openExternal("https://wa.me/$PHONE?text=" + Uri.encode("नमस्ते, मुझे ${product.name} के बारे में जानकारी चाहिए।")) }, colors = ButtonDefaults.buttonColors(containerColor = Pine)) { Text("WhatsApp पर पूछें") }
+                    Column {
+                        if (product.imageUrl.isNotBlank()) {
+                            AsyncImage(
+                                model = product.imageUrl,
+                                contentDescription = product.name,
+                                modifier = Modifier.fillMaxWidth().height(210.dp).background(Color(0xFFE9E3D8)),
+                                contentScale = ContentScale.Crop
+                            )
+                        } else {
+                            Box(Modifier.fillMaxWidth().height(150.dp).background(Color(0xFFE9E3D8)), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                                Text("फोटो उपलब्ध नहीं", color = Color.Gray, fontSize = 13.sp)
+                            }
+                        }
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(product.category.uppercase(), color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(product.name, color = Pine, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                            if (product.description.isNotBlank()) Text(product.description, color = Color.Gray)
+                            Button(onClick = { openExternal("https://wa.me/$PHONE?text=" + Uri.encode("नमस्ते, मुझे ${product.name} की कीमत और जानकारी चाहिए।")) }, colors = ButtonDefaults.buttonColors(containerColor = Pine)) { Text("कीमत WhatsApp पर पूछें") }
+                            OutlinedButton(onClick = { openExternal("tel:$PHONE") }) { Text("कॉल करके कीमत पूछें", color = Pine) }
+                        }
                     }
                 }
             }
