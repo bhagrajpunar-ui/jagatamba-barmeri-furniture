@@ -1,7 +1,6 @@
-package com.bhagraj.jagatambafurniture
+package com.jagatambafurniture.barmeri
 
 import android.content.Intent
-import android.net.Uri
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
