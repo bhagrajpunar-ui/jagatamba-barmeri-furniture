@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "894053820223",
+    "project_id": "jagatamba-barmeri-furniture",
+    "storage_bucket": "jagatamba-barmeri-furniture.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:894053820223:android:94061e2201f730c469158a",
+        "android_client_info": {
+          "package_name": "com.jagatambafurniture.barmeri"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "894053820223-o1bvdkau3qoqfsifclppam43c1ng5a5v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDwQkSgP3Ux0asLuXTHVBxxKhno5BGJz0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "894053820223-o1bvdkau3qoqfsifclppam43c1ng5a5v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
